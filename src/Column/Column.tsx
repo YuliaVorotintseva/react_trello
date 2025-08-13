@@ -2,13 +2,13 @@ import type { ReactNode } from "react";
 
 import "./Column.css"
 
-export type ColumnPropertiesType = {
+export interface IColumn {
     id: string;
     title: string;
     cards: ReactNode[];
 }
 
-const Column = ({ id, title, cards }: ColumnPropertiesType) => {
+const Column = ({ id, title, cards }: IColumn) => {
     return (
         <div className="column">
             <div className="column__header">
