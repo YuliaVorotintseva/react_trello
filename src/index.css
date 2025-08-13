@@ -1,0 +1,37 @@
+:root {
+  --font-family-main: "Roboto", Arial, Helvetica, sans-serif;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 2rem;
+  --font-size-4xl: 2.25rem;
+  --font-size-5xl: 2.5rem;
+  --font-size-6xl: 3rem;
+  --font-size-7xl: 4rem;
+  --font-size-8xl: 6rem;
+  --font-size-10xl: 8rem;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("../public/fonts/woff2/Roboto-Regular.woff2") format("woff2"),
+    url("../public/fonts/ttf/Roboto-Regular.ttf");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("../public/fonts/woff2/Roboto-Bold.woff2") format("woff2"),
+    url("../public/fonts/ttf/Roboto-Bold.ttf") format("ttf");
+  font-weight: 700;
+  font-display: swap;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family-main);
+  font-weight: 400;
+}
