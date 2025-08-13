@@ -4,7 +4,7 @@
     align-items: center;
 }
 
-.main__layout_tables{
+.main__layout_columns{
     display: flex;
     flex-direction: row;
     justify-content: space-evenly;

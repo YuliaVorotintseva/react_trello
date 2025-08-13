@@ -1,4 +1,4 @@
-.table{
+.column{
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -10,7 +10,7 @@
     box-sizing: border-box;
 }
 
-.table__header{
+.column__header{
     display: flex;
     flex-direction: row;
     justify-content: space-between;
@@ -18,7 +18,7 @@
     font-size: var(--font-size-2xl);
 }
 
-.table__body{
+.column__body{
     display: flex;
     flex-direction: column;
     justify-content: center;

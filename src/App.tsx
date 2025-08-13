@@ -1,7 +1,8 @@
-import './App.css'
 import MainLayout from './layouts/MainLayout/MainLayout'
 
+import './App.css'
+
 const App = () => (
-  <MainLayout />
+  <></>
 )
 export default App
