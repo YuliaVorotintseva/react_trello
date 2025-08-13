@@ -1,0 +1,26 @@
+.table{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 24vw;
+    background-color: whitesmoke;
+    border-radius: 5px;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.table__header{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    font-size: var(--font-size-2xl);
+}
+
+.table__body{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+}

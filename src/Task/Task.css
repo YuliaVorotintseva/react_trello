@@ -1,0 +1,7 @@
+.task {
+    background-color: white;
+    border-radius: 5px;
+    padding: 10px;
+    box-sizing: border-box;
+    font-size: var(--font-size-xl);
+}
