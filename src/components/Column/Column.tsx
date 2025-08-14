@@ -18,20 +18,21 @@ const Column = ({
     handleAddCard,
     handleSelectCard
 }: IColumn) => {
+    const handleChangeTitle = (newTitle: string) => handleChangeColumnTitle(id, newTitle);
+
     return (
         <div className="column">
             <div className="column__header">
                 <h2>{title}</h2>
+                <button className="column__header_btn" onClick={() => handleAddCard(id)}>
+                    Add new card
+                </button>
             </div>
             <div className="column__body">
                 {
                     cards.map(card => <Card
-                        id={card.id}
-                        columnId={card.columnId}
-                        title={card.title}
-                        description={card.description}
-                        author={card.author}
-                        comments={card.comments}
+                        card={card}
+                        handleOnClick={handleSelectCard}
                     />)
                 }
             </div>

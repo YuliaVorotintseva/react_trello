@@ -1,5 +1,3 @@
-import Comment from "../Comment/Comment";
-
 import "./Card.css"
 
 export interface ICard {
@@ -11,14 +9,17 @@ export interface ICard {
     comments: Comment[];
 }
 
-const Card = ({ id, columnId, title, description, author, comments }: ICard) => {
-    return (
-        <div className="card">
-            <p className="card__title">{title}</p>
-            <p className="card__description">{description}</p>
-            <div className="card__comments_count">{comments.length}</div>
-        </div>
-    )
+export type CardPropertiesType = {
+    card: ICard,
+    handleOnClick: (card: ICard) => void;
 }
+
+const Card = ({ card, handleOnClick }: CardPropertiesType) => (
+    <div className="card" onClick={() => handleOnClick(card)}>
+        <p className="card__title">{card.title}</p>
+        <p className="card__description">{card.description}</p>
+        <div className="card__comments_count">{card.comments.length}</div>
+    </div>
+)
 
 export default Card;
