@@ -48,8 +48,7 @@ const Board = ({ board, user, handleBoardChange }: BoardPropertiesType) => {
             columns: board.columns.map(column => ({
                 ...column,
                 cards: column.cards.map(card => card.id === updatedCard.id ? updatedCard : card)
-            })
-            )
+            }))
         }
 
         saveBoard(updatedBoard);

@@ -1,26 +1,37 @@
-.column{
+.column {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 10px;
     width: 24vw;
-    background-color: whitesmoke;
+    background-color: ghostwhite;
     border-radius: 5px;
     padding: 10px;
     box-sizing: border-box;
 }
 
-.column__header{
+.column__header,
+.column__footer {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
-    align-items: center;
-    font-size: var(--font-size-2xl);
+    align-items: start;
+    width: 100%;
+    font-size: var(--font-size-xl);
 }
 
-.column__body{
+.column__body {
     display: flex;
     flex-direction: column;
     justify-content: center;
     gap: 10px;
+    width: 100%;
+}
+
+.column__header_btn{
+    border: none;
+    background-color: inherit;
+    color: gray;
+    font-size: var(--font-size-2xl);
 }

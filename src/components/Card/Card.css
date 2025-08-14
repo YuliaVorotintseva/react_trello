@@ -4,4 +4,5 @@
     padding: 10px;
     box-sizing: border-box;
     font-size: var(--font-size-xl);
+    width: 100%;
 }

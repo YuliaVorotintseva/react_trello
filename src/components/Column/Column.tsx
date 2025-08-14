@@ -24,9 +24,6 @@ const Column = ({
         <div className="column">
             <div className="column__header">
                 <h2>{title}</h2>
-                <button className="column__header_btn" onClick={() => handleAddCard(id)}>
-                    Add new card
-                </button>
             </div>
             <div className="column__body">
                 {
@@ -35,6 +32,11 @@ const Column = ({
                         handleOnClick={handleSelectCard}
                     />)
                 }
+            </div>
+            <div className="column__footer">
+                <button className="column__header_btn" onClick={() => handleAddCard(id)}>
+                    + Add another card
+                </button>
             </div>
         </div>
     )
