@@ -85,6 +85,7 @@ const Board = ({ board, user, handleBoardChange }: BoardPropertiesType) => {
             <div className="board__columns">
                 {
                     board.columns.map(column => <Column
+                        key={column.id}
                         id={column.id}
                         title={column.title}
                         cards={column.cards}

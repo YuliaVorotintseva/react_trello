@@ -1,5 +1,6 @@
 import type { ICard } from "../Card/Card";
 import Card from "../Card/Card";
+import ColumnEditor from "./ColumnEditor/ColumnEditor";
 
 import "./Column.css"
 
@@ -23,11 +24,12 @@ const Column = ({
     return (
         <div className="column">
             <div className="column__header">
-                <h2>{title}</h2>
+                <ColumnEditor title={title} handleChangeTitle={handleChangeTitle} />
             </div>
             <div className="column__body">
                 {
                     cards.map(card => <Card
+                        key={card.id}
                         card={card}
                         handleOnClick={handleSelectCard}
                     />)
