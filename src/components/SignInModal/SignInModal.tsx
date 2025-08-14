@@ -19,7 +19,7 @@ const SignInModal = ({ saveUser }: SignInModalProperties) => {
             <div className="modal">
                 <h2>Welcome to Trello</h2>
                 <p>Write your name to continue</p>
-                <form onSubmit={onSubmit}>
+                <form className="modal__form" onSubmit={onSubmit}>
                     <input
                         type="text"
                         value={name}
