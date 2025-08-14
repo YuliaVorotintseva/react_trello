@@ -1,20 +1,22 @@
-import type { ReactNode } from "react";
-
 import Header from "../Header/Header";
+
+import type { IBoard, IUser } from "../../storage";
 
 import "./Board.css"
 
-export type MainLayoutPropertiesType = {
-    columns: ReactNode[];
+export type BoardPropertiesType = {
+    board: IBoard;
+    user: IUser | null;
+    handleBoardChange: (board: IBoard) => void;
 }
 
-const MainLayout = ({ columns }: MainLayoutPropertiesType) => (
+const Board = ({ board, user, handleBoardChange }: BoardPropertiesType) => (
     <div className="board">
         <Header />
         <div className="board__columns">
-            {columns}
+            {user?.name}
         </div>
     </div>
 )
 
-export default MainLayout;
+export default Board;
