@@ -5,6 +5,7 @@ import type { ICard } from "../Card/Card";
 import Column from "../Column/Column";
 
 import "./Board.css"
+import SelectedCard from "../Card/SelectedCard/SelectedCard";
 
 export type BoardPropertiesType = {
     board: IBoard;
@@ -93,6 +94,17 @@ const Board = ({ board, user, handleBoardChange }: BoardPropertiesType) => {
                         handleAddCard={handleAddCard}
                         handleSelectCard={handleSelectCard}
                     />)
+                }
+
+                {
+                    selectedCard && <SelectedCard
+                        card={selectedCard}
+                        columnTitle={board.columns.find(column =>
+                            column.id === selectedCard.columnId)?.title || ""}
+                        handleUpdate={handleUpdateCard}
+                        handleClose={() => setSelectedCard(null)}
+                        handleDelete={handleDeleteCard}
+                    />
                 }
             </div>
         </div>

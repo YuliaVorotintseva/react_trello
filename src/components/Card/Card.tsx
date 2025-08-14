@@ -1,3 +1,5 @@
+import type { IComment } from "../Comment/Comment";
+
 import "./Card.css"
 
 export interface ICard {
@@ -6,7 +8,7 @@ export interface ICard {
     title: string;
     description: string;
     author: string;
-    comments: Comment[];
+    comments: IComment[];
 }
 
 export type CardPropertiesType = {
