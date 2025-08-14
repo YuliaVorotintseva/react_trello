@@ -2,7 +2,7 @@ import Comment from "../Comment/Comment";
 
 import "./Card.css"
 
-export type CardPropertiesType = {
+export interface ICard {
     id: string;
     columnId: string;
     title: string;
@@ -11,11 +11,12 @@ export type CardPropertiesType = {
     comments: Comment[];
 }
 
-const Card = ({ id, columnId, title, description, author, comments }: CardPropertiesType) => {
+const Card = ({ id, columnId, title, description, author, comments }: ICard) => {
     return (
         <div className="card">
-            <p>{title}</p>
-            <p>{description}</p>
+            <p className="card__title">{title}</p>
+            <p className="card__description">{description}</p>
+            <div className="card__comments_count">{comments.length}</div>
         </div>
     )
 }

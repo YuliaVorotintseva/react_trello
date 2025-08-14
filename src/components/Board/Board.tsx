@@ -1,6 +1,8 @@
-import Header from "../Header/Header";
+import { useState } from "react";
 
-import type { IBoard, IUser } from "../../storage";
+import { saveBoard, type IBoard, type IUser } from "../../storage";
+import type { ICard } from "../Card/Card";
+import Column from "../Column/Column";
 
 import "./Board.css"
 
@@ -10,13 +12,91 @@ export type BoardPropertiesType = {
     handleBoardChange: (board: IBoard) => void;
 }
 
-const Board = ({ board, user, handleBoardChange }: BoardPropertiesType) => (
-    <div className="board">
-        <Header />
-        <div className="board__columns">
-            {user?.name}
+const Board = ({ board, user, handleBoardChange }: BoardPropertiesType) => {
+    const [selectedCard, setSelectedCard] = useState<ICard | null>(null);
+
+    const handleSelectCard = (card: ICard) => {
+        setSelectedCard(card);
+    }
+
+    const handleAddCard = (columnId: string) => {
+        const newCard: ICard = {
+            id: Date.now().toString(),
+            columnId,
+            title: "New card",
+            description: "",
+            author: user?.name || "",
+            comments: []
+        };
+
+        const updatedBoard: IBoard = {
+            ...board,
+            columns: board.columns.map(
+                column => column.id === columnId ?
+                    { ...column, cards: [...column.cards, newCard] } : column
+            )
+        };
+
+        saveBoard(updatedBoard);
+        handleBoardChange(updatedBoard);
+        setSelectedCard(newCard);
+    }
+
+    const handleUpdateCard = (updatedCard: ICard) => {
+        const updatedBoard: IBoard = {
+            ...board,
+            columns: board.columns.map(column => ({
+                ...column,
+                cards: column.cards.map(card => card.id === updatedCard.id ? updatedCard : card)
+            })
+            )
+        }
+
+        saveBoard(updatedBoard);
+        handleBoardChange(updatedBoard);
+    }
+
+    const handleDeleteCard = (deletedCardId: string) => {
+        const updatedBoard: IBoard = {
+            ...board,
+            columns: board.columns.map(column => ({
+                ...column,
+                cards: column.cards.filter(card => card.id !== deletedCardId)
+            }))
+        }
+
+        saveBoard(updatedBoard);
+        handleBoardChange(updatedBoard);
+        setSelectedCard(null);
+    }
+
+    const handleChangeColumnTitle = (columnId: string, newColumnTitle: string) => {
+        const updatedBoard: IBoard = {
+            ...board,
+            columns: board.columns.map(column => column.id === columnId ?
+                { ...column, title: newColumnTitle } : column)
+        }
+
+        saveBoard(updatedBoard);
+        handleBoardChange(updatedBoard);
+    }
+
+    return (
+        <div className="board">
+            <div className="board__columns">
+                {
+                    board.columns.map(column => <Column
+                        id={column.id}
+                        title={column.title}
+                        cards={column.cards}
+                        handleChangeColumnTitle={handleChangeColumnTitle}
+                        handleAddCard={handleAddCard}
+                        handleSelectCard={handleSelectCard}
+                    />)
+                }
+            </div>
         </div>
-    </div>
-)
+    )
+}
 
 export default Board;
