@@ -1,4 +1,4 @@
-import type { IColumn } from "./Column/Column";
+import type { IColumn } from "./components/Column/Column";
 
 export interface IUser {
     id: string;

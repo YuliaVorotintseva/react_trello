@@ -1,17 +1,17 @@
 import type { ReactNode } from "react";
 
-import Header from "../../Header/Header";
+import Header from "../Header/Header";
 
-import "./MainLayout.css"
+import "./Board.css"
 
 export type MainLayoutPropertiesType = {
     columns: ReactNode[];
 }
 
 const MainLayout = ({ columns }: MainLayoutPropertiesType) => (
-    <div className="main__layout">
+    <div className="board">
         <Header />
-        <div className="main__layout_columns">
+        <div className="board__columns">
             {columns}
         </div>
     </div>

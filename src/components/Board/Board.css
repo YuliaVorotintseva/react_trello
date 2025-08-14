@@ -1,10 +1,10 @@
-.main__layout{
+.board{
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
-.main__layout_columns{
+.board__columns{
     display: flex;
     flex-direction: row;
     justify-content: space-evenly;
