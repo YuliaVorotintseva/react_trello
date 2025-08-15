@@ -21,11 +21,17 @@ export const CommentCreator: FC<CommentCreatorPropsType> = (
     return (
         <div className={styles.creator}>
             <textarea
+                className={styles.comment__creator_textarea}
                 value={newComment}
                 onChange={event => setNewComment(event.target.value)}
                 placeholder="Write your comment here"
             />
-            <button className={styles.creator__save_btn} onClick={handleCreateNewComment}>Save</button>
+            <button
+                className={styles.creator__save_btn}
+                onClick={handleCreateNewComment}
+            >
+                Save comment
+            </button>
         </div>
     )
 }

@@ -1,44 +1,44 @@
-.overlay{
+.overlay {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100%;
-    background-color: gainsboro;
+    height: 100vw;
 }
 
-.modal{
+.modal {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     gap: 10px;
-    margin: 50% auto;
+    margin: 50px auto;
     background-color: white;
     border-radius: 5px;
     padding: 10px;
     box-sizing: border-box;
 }
 
-.modal__form{
+.modal__form {
     display: flex;
     flex-direction: column;
     justify-content: center;
     gap: 10px;
+    width: 30vw;
 }
 
-.modal__form input{
+.modal__form input {
     border-radius: 5px;
     padding: 10px;
     border-color: ghostwhite;
 }
 
-.modal__form button{
+.modal__form button {
     border: none;
     background-color: inherit;
     color: gray;
     font-size: var(--font-size-xl);
 }
 
-.modal__form button:hover{
+.modal__form button:hover {
     color: black;
 }

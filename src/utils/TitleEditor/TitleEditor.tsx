@@ -27,5 +27,5 @@ export const TitleEditor: FC<EditorPropsType> = (
             onKeyDown={event => event.key === "Enter" && handleOnChange()}
             placeholder="Write new title here"
             autoFocus
-        /> : <h3 onClick={() => setIsEditing(true)}>{newTitle}</h3>
+        /> : <h3 className={styles.title__editor_h3} onClick={() => setIsEditing(true)}>{newTitle}</h3>
 }

@@ -12,7 +12,9 @@ export type CardPropsType = {
 export const Card: FC<CardPropsType> = ({ card, handleOnClick }: CardPropsType) => (
     <div className={styles.card} onClick={() => handleOnClick(card)}>
         <p className={styles.card__title}>{card.title}</p>
+        <br />
         <p className={styles.card__description}>{card.description}</p>
-        <div className={styles.card__comments_count}>{card.comments.length}</div>
+        <br />
+        <div className={styles.card__comments_count}>Comments: {card.comments.length}</div>
     </div>
 )

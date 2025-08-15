@@ -22,16 +22,34 @@ export const Comment: FC<CommentProps> = ({
         <div className={styles.comment}>
             {isEditing ? (
                 <textarea
+                    className={styles.comment__textarea}
                     value={currentText}
                     onChange={event => setCurrentText(event.target.value)}
                     autoFocus
                 />) : (
                 <>
+                    <hr />
+                    <br />
                     <p>{text}</p>
-                    <p>{author}</p>
-                    <p>{createdData.toDateString()}</p>
-                    <button onClick={handleUpdateCurrentText}>Edit</button>
-                    <button onClick={() => handleDelete(id)}>Delete</button>
+                    <p>Author: {author}</p>
+                    <p>Created at: {createdData.toDateString()}</p>
+                    <br />
+                    <div className={styles.comment__footer}>
+                    <button
+                        className={styles.comment__btn_edit}
+                        onClick={handleUpdateCurrentText}
+                    >
+                        Edit
+                    </button>
+                    <button
+                        className={styles.comment__btn_delete}
+                        onClick={() => handleDelete(id)}
+                    >
+                        Delete
+                    </button>
+                    </div>
+                    <br />
+                    <hr />
                 </>
             )}
         </div >

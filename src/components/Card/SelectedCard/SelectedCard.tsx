@@ -41,21 +41,26 @@ export const SelectedCard: FC<SelectedCardPropsType> = ({
     return (
         <div className={styles.overlay}>
             <div className={styles.modal__selected_card}>
+                <button className={styles.modal__close_btn} onClick={handleClose}>x</button>
                 <div className={styles.modal__header}>
                     <TitleEditor
                         currentText={card.title}
                         handleUpdate={handleChangeTitle}
                     />
+                    <br />
                     <p>Column: {columnTitle}</p>
-                    <button className={styles.modal__close_btn} onClick={handleClose}>x</button>
                 </div>
                 <div className={styles.modal__body}>
                     <p>Author: {card.author}</p>
+                    <br />
+                    <p>Description:</p>
                     <DescriptionEditor
                         currentText={card.description}
                         handleUpdate={handleChangeDescription}
                     />
+                    <br />
                     <h3>Comments: {card.comments.length}</h3>
+                    <br />
                     <div className={styles.modal__body_comments}>
                         {
                             card.comments.map(comment => <Comment
@@ -69,9 +74,17 @@ export const SelectedCard: FC<SelectedCardPropsType> = ({
                             />)
                         }
                     </div>
+                    <br />
                     <CommentCreator handleAddComment={handleAddComment} />
                 </div>
+                <br />
                 <div className={styles.modal__footer}>
+                    <button
+                        className={styles.modal__save_btn}
+                        onClick={handleClose}
+                    >
+                        Save
+                    </button>
                     <button
                         className={styles.modal__delete_btn}
                         onClick={() => handleDelete(card.id)}

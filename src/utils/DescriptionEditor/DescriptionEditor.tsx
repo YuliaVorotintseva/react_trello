@@ -8,7 +8,7 @@ export const DescriptionEditor: FC<EditorPropsType> = (
     { currentText, handleUpdate }: EditorPropsType
 ) => {
     const [newDescription, setNewDescription] = useState(currentText);
-    const [isEditing, setIsEditing] = useState(false);
+    const [isEditing, setIsEditing] = useState(true);
 
     const handleOnChange = () => {
         handleUpdate(newDescription);
@@ -23,6 +23,5 @@ export const DescriptionEditor: FC<EditorPropsType> = (
             onBlur={handleOnChange}
             onKeyDown={event => event.key === "Enter" && handleOnChange()}
             placeholder="Write more details here"
-            autoFocus
-        /> : <p onClick={() => setIsEditing(true)}>{newDescription}</p>
+        /> : <p onClick={() => setIsEditing(true)}>{newDescription || "Some details"}</p>
 }

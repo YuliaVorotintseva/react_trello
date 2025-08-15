@@ -1,4 +1,9 @@
 .title__editor_input {
     border-radius: 5px;
     padding: 10px;
+    font-size: var(--font-size-2xl);
+}
+
+.title__editor_h3{
+    font-size: var(--font-size-3xl);
 }

@@ -35,3 +35,7 @@
   font-family: var(--font-family-main);
   font-weight: 400;
 }
+
+body {
+  background: linear-gradient(blue, gray);
+}

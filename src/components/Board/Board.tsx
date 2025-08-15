@@ -2,10 +2,10 @@ import { useState, type FC } from "react";
 
 import { Column } from "../Column/Column";
 import { SelectedCard } from "../Card/SelectedCard/SelectedCard";
+import { useBoardActions } from "../../utils/hooks/useBoardActions";
 import type { BoardProps, CardProps, UserProps } from "../../shared/api/types";
 
 import styles from "./Board.module.css"
-import { useBoardActions } from "../../utils/hooks/useBoardActions";
 
 export type BoardPropsType = {
     board: BoardProps;

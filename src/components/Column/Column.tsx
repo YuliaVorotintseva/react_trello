@@ -29,7 +29,7 @@ export const Column: FC<ColumnProps> = ({
                 }
             </div>
             <div className={styles.column__footer}>
-                <button className={styles.column__header_btn} onClick={() => handleAddCard(id)}>
+                <button className={styles.column__footer_btn} onClick={() => handleAddCard(id)}>
                     + Add another card
                 </button>
             </div>
