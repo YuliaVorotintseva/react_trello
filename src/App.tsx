@@ -1,10 +1,8 @@
 import { useEffect, useState } from 'react'
 
 import { getBoard, getUser, saveUser, type IBoard, type IUser } from './storage';
-import SignInModal from './components/SignInModal/SignInModal';
-import Board from './components/Board/Board';
-
-import './App.css'
+import { SignInModal } from './components/SignInModal/SignInModal';
+import { Board } from './components/Board/Board';
 
 const App = () => {
   const [user, setUser] = useState<IUser | null>(null);

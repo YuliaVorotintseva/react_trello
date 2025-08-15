@@ -2,10 +2,12 @@ import { useEffect, useState } from "react";
 
 import { getUser } from "../../../storage";
 import type { ICard } from "../Card";
-import type { IComment } from "../../Comment/Comment";
-import Comment from "../../Comment/Comment";
+import { Comment, type IComment } from "../../Comment/Comment";
+import { CommentCreator } from "../../Comment/CommentCreator/CommentCreator";
+import { TitleEditor } from "../../../utils/TitleEditor/TitleEditor";
+import { DescriptionEditor } from "../../../utils/DescriptionEditor/DescriptionEditor";
 
-import "./SelectedCard.css"
+import styles from "./SelectedCard.module.css"
 
 export type SelectedCardPropertiesType = {
     card: ICard;
@@ -15,7 +17,7 @@ export type SelectedCardPropertiesType = {
     handleDelete: (cardId: string) => void;
 }
 
-const SelectedCard = ({
+export const SelectedCard = ({
     card, columnTitle,
     handleUpdate, handleClose, handleDelete
 }: SelectedCardPropertiesType) => {
@@ -50,30 +52,11 @@ const SelectedCard = ({
         handleUpdate(updatedCard);
     }
 
-    const handleDeleteCurrentCard = () => handleDelete(currentCard.id);
-
-    const handleAddComment = (text: string) => {
-        const newComment: IComment = {
-            id: Date.now().toString(),
-            text,
-            author: getUser()?.name || "Any user",
-            createdData: new Date(Date.now())
-        };
-
-        const updatedCard: ICard = {
-            ...currentCard,
-            comments: [...currentCard.comments, newComment]
-        }
-
-        setCurrentCard(updatedCard);
-        handleUpdate(updatedCard);
-    }
-
-    const handleUpdateComment = (updatedComment: IComment) => {
+    const handleUpdateComment = (updatedCommentId: string, updatedText: string) => {
         const updatedCard: ICard = {
             ...currentCard,
             comments: currentCard.comments.map(comment =>
-                comment.id === updatedComment.id ? updatedComment : comment)
+                comment.id === updatedCommentId ? { ...comment, text: updatedText } : comment)
         };
 
         setCurrentCard(updatedCard);
@@ -90,31 +73,60 @@ const SelectedCard = ({
         handleUpdate(updatedCard);
     }
 
+    const handleAddComment = (text: string) => {
+        const newComment: IComment = {
+            id: Date.now().toString(),
+            text,
+            author: getUser()?.name || "Any user",
+            createdData: new Date(Date.now()),
+            handleUpdate: handleUpdateComment,
+            handleDelete: handleDeleteComment
+        };
+
+        const updatedCard: ICard = {
+            ...currentCard,
+            comments: [...currentCard.comments, newComment]
+        }
+
+        setCurrentCard(updatedCard);
+        handleUpdate(updatedCard);
+    }
+
     return (
-        <div className="overlay">
-            <div className="modal__selected_card">
-                <div className="modal__header">
-                    <h2>{currentCard.title}</h2>
-                    <h3>Column: {columnTitle}</h3>
-                    <button className="modal__close_btn" onClick={handleClose}>x</button>
+        <div className={styles.overlay}>
+            <div className={styles.modal__selected_card}>
+                <div className={styles.modal__header}>
+                    <TitleEditor
+                        currentText={currentCard.title}
+                        handleUpdate={handleChangeTitle}
+                    />
+                    <p>Column: {columnTitle}</p>
+                    <button className={styles.modal__close_btn} onClick={handleClose}>x</button>
                 </div>
-                <div className="modal__body">
+                <div className={styles.modal__body}>
                     <p>Author: {currentCard.author}</p>
-                    <p>{currentCard.description}</p>
-                    <div className="modal__body_comments">
+                    <DescriptionEditor
+                        currentText={currentCard.description}
+                        handleUpdate={handleChangeDescription}
+                    />
+                    <h3>Comments: {currentCard.comments.length}</h3>
+                    <div className={styles.modal__body_comments}>
                         {
                             currentCard.comments && currentCard.comments.map(comment => <Comment
                                 id={comment.id}
                                 text={comment.text}
                                 author={comment.author}
                                 createdData={comment.createdData}
+                                handleUpdate={handleUpdateComment}
+                                handleDelete={handleDeleteComment}
                             />)
                         }
                     </div>
+                    <CommentCreator handleAddComment={handleAddComment} />
                 </div>
-                <div className="modal__footer">
+                <div className={styles.modal__footer}>
                     <button
-                        className="modal__delete_btn"
+                        className={styles.modal__delete_btn}
                         onClick={() => handleDelete(currentCard.id)}
                     >
                         Delete card
@@ -124,5 +136,3 @@ const SelectedCard = ({
         </div>
     )
 }
-
-export default SelectedCard;

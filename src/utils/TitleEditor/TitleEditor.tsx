@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import type { EditorPropertiesType } from "../EditorPropertiesType";
 
-import "./TitleEditor.css"
+import styles from "./TitleEditor.module.css"
 
 export const TitleEditor = ({ currentText, handleUpdate }: EditorPropertiesType) => {
     const [newTitle, setNewTitle] = useState(currentText);
@@ -17,7 +17,7 @@ export const TitleEditor = ({ currentText, handleUpdate }: EditorPropertiesType)
 
     return isEditing ?
         <input
-            className="title__editor_input"
+            className={styles.title__editor_input}
             type="text"
             value={newTitle}
             onChange={event => setNewTitle(event.target.value)}

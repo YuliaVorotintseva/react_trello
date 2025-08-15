@@ -1,12 +1,12 @@
 import { useState, type FormEvent } from "react";
 
-import "./SignInModal.css"
+import styles from "./SignInModal.module.css"
 
 export type SignInModalProperties = {
     saveUser: (name: string) => void;
 }
 
-const SignInModal = ({ saveUser }: SignInModalProperties) => {
+export const SignInModal = ({ saveUser }: SignInModalProperties) => {
     const [name, setName] = useState("");
 
     const onSubmit = (event: FormEvent) => {
@@ -15,11 +15,11 @@ const SignInModal = ({ saveUser }: SignInModalProperties) => {
     }
 
     return (
-        <div className="overlay">
-            <div className="modal">
+        <div className={styles.overlay}>
+            <div className={styles.modal}>
                 <h2>Welcome to Trello</h2>
                 <p>Write your name to continue</p>
-                <form className="modal__form" onSubmit={onSubmit}>
+                <form className={styles.modal__form} onSubmit={onSubmit}>
                     <input
                         type="text"
                         value={name}
@@ -34,5 +34,3 @@ const SignInModal = ({ saveUser }: SignInModalProperties) => {
         </div>
     )
 }
-
-export default SignInModal;

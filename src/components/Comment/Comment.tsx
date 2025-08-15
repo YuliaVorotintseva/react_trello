@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import "./Comment.css"
+import styles from "./Comment.module.css"
 
 export interface IComment {
     id: string;
@@ -26,7 +26,7 @@ export const Comment = ({
     }
 
     return (
-        <div className="comment">
+        <div className={styles.comment}>
             {isEditing ? (
                 <textarea
                     value={currentText}

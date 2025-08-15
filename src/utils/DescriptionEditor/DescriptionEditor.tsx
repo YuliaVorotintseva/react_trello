@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import type { EditorPropertiesType } from "../EditorPropertiesType";
 
-import "./DescriptionEditor.css"
+import styles from "./DescriptionEditor.module.css"
 
 export const DescriptionEditor = ({ currentText, handleUpdate }: EditorPropertiesType) => {
     const [newDescription, setNewDescription] = useState(currentText);
@@ -15,7 +15,7 @@ export const DescriptionEditor = ({ currentText, handleUpdate }: EditorPropertie
 
     return isEditing ?
         <textarea
-            className="description__editor_textarea"
+            className={styles.description__editor_textarea}
             value={newDescription}
             onChange={event => setNewDescription(event.target.value)}
             onBlur={handleOnChange}

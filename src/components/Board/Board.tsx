@@ -2,10 +2,10 @@ import { useState } from "react";
 
 import { saveBoard, type IBoard, type IUser } from "../../storage";
 import type { ICard } from "../Card/Card";
-import Column from "../Column/Column";
+import { Column } from "../Column/Column";
+import { SelectedCard } from "../Card/SelectedCard/SelectedCard";
 
-import "./Board.css"
-import SelectedCard from "../Card/SelectedCard/SelectedCard";
+import styles from "./Board.module.css"
 
 export type BoardPropertiesType = {
     board: IBoard;
@@ -13,7 +13,7 @@ export type BoardPropertiesType = {
     handleBoardChange: (board: IBoard) => void;
 }
 
-const Board = ({ board, user, handleBoardChange }: BoardPropertiesType) => {
+export const Board = ({ board, user, handleBoardChange }: BoardPropertiesType) => {
     const [selectedCard, setSelectedCard] = useState<ICard | null>(null);
 
     const handleSelectCard = (card: ICard) => {
@@ -82,8 +82,8 @@ const Board = ({ board, user, handleBoardChange }: BoardPropertiesType) => {
     }
 
     return (
-        <div className="board">
-            <div className="board__columns">
+        <div className={styles.board}>
+            <div className={styles.board__columns}>
                 {
                     board.columns.map(column => <Column
                         key={column.id}
@@ -110,5 +110,3 @@ const Board = ({ board, user, handleBoardChange }: BoardPropertiesType) => {
         </div>
     )
 }
-
-export default Board;

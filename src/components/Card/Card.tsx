@@ -1,6 +1,6 @@
 import type { IComment } from "../Comment/Comment";
 
-import "./Card.css"
+import styles from "./Card.module.css"
 
 export interface ICard {
     id: string;
@@ -16,12 +16,10 @@ export type CardPropertiesType = {
     handleOnClick: (card: ICard) => void;
 }
 
-const Card = ({ card, handleOnClick }: CardPropertiesType) => (
-    <div className="card" onClick={() => handleOnClick(card)}>
-        <p className="card__title">{card.title}</p>
-        <p className="card__description">{card.description}</p>
-        <div className="card__comments_count">{card.comments.length}</div>
+export const Card = ({ card, handleOnClick }: CardPropertiesType) => (
+    <div className={styles.card} onClick={() => handleOnClick(card)}>
+        <p className={styles.card__title}>{card.title}</p>
+        <p className={styles.card__description}>{card.description}</p>
+        <div className={styles.card__comments_count}>{card.comments.length}</div>
     </div>
 )
-
-export default Card;

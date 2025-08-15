@@ -1,8 +1,7 @@
-import type { ICard } from "../Card/Card";
-import Card from "../Card/Card";
-import ColumnEditor from "./ColumnEditor/ColumnEditor";
+import { Card, type ICard } from "../Card/Card";
+import { TitleEditor } from "../../utils/TitleEditor/TitleEditor";
 
-import "./Column.css"
+import styles from "./Column.module.css"
 
 export interface IColumn {
     id: string;
@@ -13,7 +12,7 @@ export interface IColumn {
     handleChangeColumnTitle: (columnId: string, newColumnTitle: string) => void;
 }
 
-const Column = ({
+export const Column = ({
     id, title, cards,
     handleChangeColumnTitle,
     handleAddCard,
@@ -22,11 +21,11 @@ const Column = ({
     const handleChangeTitle = (newTitle: string) => handleChangeColumnTitle(id, newTitle);
 
     return (
-        <div className="column">
-            <div className="column__header">
-                <ColumnEditor title={title} handleChangeTitle={handleChangeTitle} />
+        <div className={styles.column}>
+            <div className={styles.column__header}>
+                <TitleEditor currentText={title} handleUpdate={handleChangeTitle} />
             </div>
-            <div className="column__body">
+            <div className={styles.column__body}>
                 {
                     cards.map(card => <Card
                         key={card.id}
@@ -35,13 +34,11 @@ const Column = ({
                     />)
                 }
             </div>
-            <div className="column__footer">
-                <button className="column__header_btn" onClick={() => handleAddCard(id)}>
+            <div className={styles.column__footer}>
+                <button className={styles.column__header_btn} onClick={() => handleAddCard(id)}>
                     + Add another card
                 </button>
             </div>
         </div>
     )
 }
-
-export default Column;
