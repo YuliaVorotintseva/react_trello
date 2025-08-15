@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import "./Comment.css"
 
 export interface IComment {
@@ -5,16 +7,40 @@ export interface IComment {
     text: string;
     author: string;
     createdData: Date;
+    handleUpdate: (updatedCommentId: string, updatedText: string) => void;
+    handleDelete: (commentId: string) => void;
 }
 
-const Comment = ({ id, text, author, createdData }: IComment) => {
+export const Comment = ({
+    id, text, author, createdData,
+    handleUpdate, handleDelete
+}: IComment) => {
+    const [currentText, setCurrentText] = useState(text);
+    const [isEditing, setIsEditing] = useState(false);
+
+    const handleUpdateCurrentText = () => {
+        if (currentText.trim()) {
+            handleUpdate(id, currentText.trim());
+            setIsEditing(false);
+        }
+    }
+
     return (
         <div className="comment">
-            <p>{text}</p>
-            <p>{author}</p>
-            <p>{createdData.toDateString()}</p>
-        </div>
+            {isEditing ? (
+                <textarea
+                    value={currentText}
+                    onChange={event => setCurrentText(event.target.value)}
+                    autoFocus
+                />) : (
+                <>
+                    <p>{text}</p>
+                    <p>{author}</p>
+                    <p>{createdData.toDateString()}</p>
+                    <button onClick={handleUpdateCurrentText}>Edit</button>
+                    <button onClick={() => handleDelete(id)}>Delete</button>
+                </>
+            )}
+        </div >
     )
 }
-
-export default Comment;
