@@ -21,12 +21,21 @@ export const Comment: FC<CommentProps> = ({
     return (
         <div className={styles.comment}>
             {isEditing ? (
-                <textarea
-                    className={styles.comment__textarea}
-                    value={currentText}
-                    onChange={event => setCurrentText(event.target.value)}
-                    autoFocus
-                />) : (
+                <>
+                    <textarea
+                        className={styles.comment__textarea}
+                        value={currentText}
+                        onChange={event => setCurrentText(event.target.value)}
+                        autoFocus
+                    />
+                    <button
+                        className={styles.comment__btn_save}
+                        onClick={handleUpdateCurrentText}
+                    >
+                        Save changes
+                    </button>
+                </>
+            ) : (
                 <>
                     <hr />
                     <br />
@@ -35,18 +44,18 @@ export const Comment: FC<CommentProps> = ({
                     <p>Created at: {createdData.toDateString()}</p>
                     <br />
                     <div className={styles.comment__footer}>
-                    <button
-                        className={styles.comment__btn_edit}
-                        onClick={handleUpdateCurrentText}
-                    >
-                        Edit
-                    </button>
-                    <button
-                        className={styles.comment__btn_delete}
-                        onClick={() => handleDelete(id)}
-                    >
-                        Delete
-                    </button>
+                        <button
+                            className={styles.comment__btn_edit}
+                            onClick={() => setIsEditing(true)}
+                        >
+                            Edit
+                        </button>
+                        <button
+                            className={styles.comment__btn_delete}
+                            onClick={() => handleDelete(id)}
+                        >
+                            Delete
+                        </button>
                     </div>
                     <br />
                     <hr />

@@ -22,6 +22,7 @@ export const SelectedCard: FC<SelectedCardPropsType> = ({
     handleUpdate, handleClose, handleDelete
 }: SelectedCardPropsType) => {
     const {
+        currentCard,
         handleChangeTitle,
         handleChangeDescription,
         handleAddComment,
@@ -31,7 +32,7 @@ export const SelectedCard: FC<SelectedCardPropsType> = ({
 
     useEffect(() => {
         const handleKeydown = (event: KeyboardEvent) => {
-            if (event.key === "Esc") handleClose();
+            if (event.key === "Escape") handleClose();
         };
 
         window.addEventListener("keydown", handleKeydown);
@@ -44,26 +45,26 @@ export const SelectedCard: FC<SelectedCardPropsType> = ({
                 <button className={styles.modal__close_btn} onClick={handleClose}>x</button>
                 <div className={styles.modal__header}>
                     <TitleEditor
-                        currentText={card.title}
+                        currentText={currentCard.title}
                         handleUpdate={handleChangeTitle}
                     />
                     <br />
                     <p>Column: {columnTitle}</p>
                 </div>
                 <div className={styles.modal__body}>
-                    <p>Author: {card.author}</p>
+                    <p>Author: {currentCard.author}</p>
                     <br />
                     <p>Description:</p>
                     <DescriptionEditor
-                        currentText={card.description}
+                        currentText={currentCard.description}
                         handleUpdate={handleChangeDescription}
                     />
                     <br />
-                    <h3>Comments: {card.comments.length}</h3>
+                    <h3>Comments: {currentCard.comments.length}</h3>
                     <br />
                     <div className={styles.modal__body_comments}>
                         {
-                            card.comments.map(comment => <Comment
+                            currentCard.comments.map(comment => <Comment
                                 key={comment.id}
                                 id={comment.id}
                                 text={comment.text}
@@ -87,7 +88,7 @@ export const SelectedCard: FC<SelectedCardPropsType> = ({
                     </button>
                     <button
                         className={styles.modal__delete_btn}
-                        onClick={() => handleDelete(card.id)}
+                        onClick={() => handleDelete(currentCard.id)}
                     >
                         Delete card
                     </button>

@@ -69,6 +69,7 @@ export const useSelectedCardActions = (
     }
 
     return {
+        currentCard,
         handleChangeTitle,
         handleChangeDescription,
         handleAddComment,
