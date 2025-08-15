@@ -1,28 +1,19 @@
-import type { IColumn } from "./components/Column/Column";
+import type { BoardProps, UserProps } from "./shared/api/types";
 
-export interface IUser {
-    id: string;
-    name: string;
-}
-
-export interface IBoard {
-    columns: IColumn[];
-}
-
-export const getUser = (): IUser | null => {
+export const getUser = (): UserProps | null => {
     const user = localStorage.getItem("user");
     return user ? JSON.parse(user) : null;
 }
 
-export const saveUser = (user: IUser) => {
+export const saveUser = (user: UserProps) => {
     localStorage.setItem("user", JSON.stringify(user));
 }
 
-export const getBoard = (): IBoard => {
+export const getBoard = (): BoardProps => {
     const board = localStorage.getItem("board");
     if (board) return JSON.parse(board);
 
-    const mockBoard: IBoard = {
+    const mockBoard: BoardProps = {
         columns: [
             { id: "0", title: "TODO", cards: [] },
             { id: "1", title: "In Progress", cards: [] },
@@ -35,6 +26,6 @@ export const getBoard = (): IBoard => {
     return mockBoard;
 }
 
-export const saveBoard = (board: IBoard) => {
+export const saveBoard = (board: BoardProps) => {
     localStorage.setItem("board", JSON.stringify(board));
 }

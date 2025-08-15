@@ -1,23 +1,17 @@
-import { Card, type ICard } from "../Card/Card";
+import type { FC } from "react";
+
+import { Card } from "../Card/Card";
 import { TitleEditor } from "../../utils/TitleEditor/TitleEditor";
+import type { ColumnProps } from "../../shared/api/types";
 
 import styles from "./Column.module.css"
 
-export interface IColumn {
-    id: string;
-    title: string;
-    cards: ICard[];
-    handleSelectCard: (card: ICard) => void;
-    handleAddCard: (columnId: string) => void;
-    handleChangeColumnTitle: (columnId: string, newColumnTitle: string) => void;
-}
-
-export const Column = ({
+export const Column: FC<ColumnProps> = ({
     id, title, cards,
     handleChangeColumnTitle,
     handleAddCard,
     handleSelectCard
-}: IColumn) => {
+}: ColumnProps) => {
     const handleChangeTitle = (newTitle: string) => handleChangeColumnTitle(id, newTitle);
 
     return (

@@ -1,12 +1,14 @@
-import { useState, type FormEvent } from "react";
+import { useState, type FC, type FormEvent } from "react";
 
 import styles from "./SignInModal.module.css"
 
-export type SignInModalProperties = {
+export type SignInModalPropsType = {
     saveUser: (name: string) => void;
 }
 
-export const SignInModal = ({ saveUser }: SignInModalProperties) => {
+export const SignInModal: FC<SignInModalPropsType> = (
+    { saveUser }: SignInModalPropsType
+) => {
     const [name, setName] = useState("");
 
     const onSubmit = (event: FormEvent) => {

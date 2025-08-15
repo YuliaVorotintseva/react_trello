@@ -1,12 +1,14 @@
-import { useState } from "react"
+import { useState, type FC } from "react"
 
 import styles from "./CommentCreator.module.css"
 
-export type CommentCreatorPropertiesType = {
+export type CommentCreatorPropsType = {
     handleAddComment: (text: string) => void;
 }
 
-export const CommentCreator = ({ handleAddComment }: CommentCreatorPropertiesType) => {
+export const CommentCreator: FC<CommentCreatorPropsType> = (
+    { handleAddComment }: CommentCreatorPropsType
+) => {
     const [newComment, setNewComment] = useState("");
 
     const handleCreateNewComment = () => {

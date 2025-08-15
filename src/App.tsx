@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
 
-import { getBoard, getUser, saveUser, type IBoard, type IUser } from './storage';
+import { getBoard, getUser, saveUser, type BoardProps, type IUser } from './storage';
 import { SignInModal } from './components/SignInModal/SignInModal';
 import { Board } from './components/Board/Board';
 
 const App = () => {
   const [user, setUser] = useState<IUser | null>(null);
-  const [board, setBoard] = useState<IBoard>(getBoard());
+  const [board, setBoard] = useState<BoardProps>(getBoard());
   const [showUserSignIn, setShowUserSignIn] = useState(false);
 
   useEffect(() => {

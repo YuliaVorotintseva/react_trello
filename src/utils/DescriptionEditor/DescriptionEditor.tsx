@@ -1,10 +1,12 @@
-import { useState } from "react";
+import { useState, type FC } from "react";
 
-import type { EditorPropertiesType } from "../EditorPropertiesType";
+import type { EditorPropsType } from "../EditorPropertiesType";
 
 import styles from "./DescriptionEditor.module.css"
 
-export const DescriptionEditor = ({ currentText, handleUpdate }: EditorPropertiesType) => {
+export const DescriptionEditor: FC<EditorPropsType> = (
+    { currentText, handleUpdate }: EditorPropsType
+) => {
     const [newDescription, setNewDescription] = useState(currentText);
     const [isEditing, setIsEditing] = useState(false);
 

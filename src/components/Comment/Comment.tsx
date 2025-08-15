@@ -1,20 +1,13 @@
-import { useState } from "react";
+import { useState, type FC } from "react";
+
+import type { CommentProps } from "../../shared/api/types";
 
 import styles from "./Comment.module.css"
 
-export interface IComment {
-    id: string;
-    text: string;
-    author: string;
-    createdData: Date;
-    handleUpdate: (updatedCommentId: string, updatedText: string) => void;
-    handleDelete: (commentId: string) => void;
-}
-
-export const Comment = ({
+export const Comment: FC<CommentProps> = ({
     id, text, author, createdData,
     handleUpdate, handleDelete
-}: IComment) => {
+}: CommentProps) => {
     const [currentText, setCurrentText] = useState(text);
     const [isEditing, setIsEditing] = useState(false);
 
