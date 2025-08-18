@@ -12,7 +12,7 @@ export const SignInModal: FC<SignInModalPropsType> = (
     const [name, setName] = useState("");
 
     const onSubmit = (event: FormEvent) => {
-        event.preventDefault;
+        event.preventDefault();
         if (name.trim()) saveUser(name.trim());
     }
 
