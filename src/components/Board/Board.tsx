@@ -1,29 +1,15 @@
-import { useState, type FC } from "react";
+import { useState } from "react";
 
-import { Column } from "../Column/Column";
+import type { CardProps } from "../../shared/api/types";
+import { useAppSelector } from "../../app/hooks/useAppSelector";
 import { SelectedCard } from "../Card/SelectedCard/SelectedCard";
-import { useBoardActions } from "../../utils/hooks/useBoardActions";
-import type { BoardProps, CardProps, UserProps } from "../../shared/api/types";
+import { Column } from "../Column/Column";
 
 import styles from "./Board.module.css"
 
-export type BoardPropsType = {
-    board: BoardProps;
-    user: UserProps | null;
-    handleBoardChange: (board: BoardProps) => void;
-}
-
-export const Board: FC<BoardPropsType> = (
-    { board, user, handleBoardChange }: BoardPropsType
-) => {
+export const Board = () => {
+    const board = useAppSelector(state => state.board);
     const [selectedCard, setSelectedCard] = useState<CardProps | null>(null);
-    const {
-        handleAddCard,
-        handleSelectCard,
-        handleUpdateCard,
-        handleDeleteCard,
-        handleChangeColumnTitle
-    } = useBoardActions(board, user, handleBoardChange, setSelectedCard);
 
     return (
         <div className={styles.board}>
@@ -34,9 +20,6 @@ export const Board: FC<BoardPropsType> = (
                         id={column.id}
                         title={column.title}
                         cards={column.cards}
-                        handleChangeColumnTitle={handleChangeColumnTitle}
-                        handleAddCard={handleAddCard}
-                        handleSelectCard={handleSelectCard}
                     />)
                 }
 
@@ -45,9 +28,7 @@ export const Board: FC<BoardPropsType> = (
                         card={selectedCard}
                         columnTitle={board.columns.find(column =>
                             column.id === selectedCard.columnId)?.title || ""}
-                        handleUpdate={handleUpdateCard}
                         handleClose={() => setSelectedCard(null)}
-                        handleDelete={handleDeleteCard}
                     />
                 }
             </div>

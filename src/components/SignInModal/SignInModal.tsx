@@ -1,19 +1,23 @@
-import { useState, type FC, type FormEvent } from "react";
+import { useForm } from "react-hook-form";
+
+import { useAppDispatch } from "../../app/hooks/useAppDispatch";
+import { setUser } from "../../app/reducers/userSlice"
 
 import styles from "./SignInModal.module.css"
 
-export type SignInModalPropsType = {
-    saveUser: (name: string) => void;
+export type UserSignInFormData = {
+    name: string
 }
 
-export const SignInModal: FC<SignInModalPropsType> = (
-    { saveUser }: SignInModalPropsType
-) => {
-    const [name, setName] = useState("");
+export const SignInModal = () => {
+    const dispatch = useAppDispatch();
+    const { register, handleSubmit } = useForm<UserSignInFormData>();
 
-    const onSubmit = (event: FormEvent) => {
-        event.preventDefault();
-        if (name.trim()) saveUser(name.trim());
+    const onSubmit = (data: UserSignInFormData) => {
+        dispatch(setUser({
+            id: Date.now().toString(),
+            name: data.name.trim()
+        }))
     }
 
     return (
@@ -21,14 +25,12 @@ export const SignInModal: FC<SignInModalPropsType> = (
             <div className={styles.modal}>
                 <h2>Welcome to Trello</h2>
                 <p>Write your name to continue</p>
-                <form className={styles.modal__form} onSubmit={onSubmit}>
+                <form className={styles.modal__form} onSubmit={handleSubmit(onSubmit)}>
                     <input
+                        {...register("name", { required: true })}
                         type="text"
-                        value={name}
-                        onChange={event => setName(event.target.value)}
                         placeholder="Write your name"
                         autoFocus
-                        required
                     />
                     <button type="submit">Continue</button>
                 </form>
