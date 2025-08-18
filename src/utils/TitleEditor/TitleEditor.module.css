@@ -4,6 +4,7 @@
     font-size: var(--font-size-2xl);
 }
 
-.title__editor_h3{
+.title__editor_h3 {
     font-size: var(--font-size-3xl);
+    cursor: pointer;
 }

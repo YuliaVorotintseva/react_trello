@@ -23,5 +23,10 @@ export const DescriptionEditor: FC<EditorPropsType> = (
             onBlur={handleOnChange}
             onKeyDown={event => event.key === "Enter" && handleOnChange()}
             placeholder="Write more details here"
-        /> : <p onClick={() => setIsEditing(true)}>{newDescription || "Some details"}</p>
+        /> : <p
+            className={styles.description__editor_p}
+            onClick={() => setIsEditing(true)}
+        >
+            {newDescription || "Some details"}
+        </p>
 }

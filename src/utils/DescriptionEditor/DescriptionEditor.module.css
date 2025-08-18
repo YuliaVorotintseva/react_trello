@@ -5,3 +5,7 @@
     height: 100px;
     font-size: var(--font-size-xl);
 }
+
+.description__editor_p {
+    cursor: pointer;
+}
