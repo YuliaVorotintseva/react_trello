@@ -6,14 +6,14 @@ export type SignInModalPropsType = {
   saveUser: (name: string) => void;
 };
 
-export const SignInModal: FC<SignInModalPropsType> = ({
-  saveUser,
-}: SignInModalPropsType) => {
+export const SignInModal: FC<SignInModalPropsType> = ({ saveUser }) => {
   const [name, setName] = useState("");
 
   const onSubmit = (event: FormEvent) => {
     event.preventDefault();
-    if (name.trim()) saveUser(name.trim());
+    if (name.trim()) {
+      saveUser(name.trim());
+    }
   };
 
   return (

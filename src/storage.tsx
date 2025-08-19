@@ -11,9 +11,11 @@ export const saveUser = (user: UserProps) => {
 
 export const getBoard = (): BoardProps => {
   const board = localStorage.getItem("board");
-  if (board) return JSON.parse(board);
+  if (board) {
+    return JSON.parse(board);
+  }
 
-  const mockBoard: BoardProps = {
+  const defaultBoard: BoardProps = {
     columns: [
       { id: "0", title: "TODO", cards: [] },
       { id: "1", title: "In Progress", cards: [] },
@@ -22,8 +24,8 @@ export const getBoard = (): BoardProps => {
     ],
   };
 
-  saveBoard(mockBoard);
-  return mockBoard;
+  saveBoard(defaultBoard);
+  return defaultBoard;
 };
 
 export const saveBoard = (board: BoardProps) => {

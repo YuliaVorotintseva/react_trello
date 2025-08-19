@@ -13,7 +13,7 @@ export const useBoardActions = (
 
   const handleAddCard = (columnId: string) => {
     const newCard: CardProps = {
-      id: Date.now().toString(),
+      id: crypto.randomUUID(),
       columnId,
       title: "New card",
       description: "",
@@ -21,13 +21,15 @@ export const useBoardActions = (
       comments: [],
     };
 
+    const updatedColumns = board.columns.map((column) =>
+      column.id === columnId
+        ? { ...column, cards: [...column.cards, newCard] }
+        : column
+    );
+
     const updatedBoard: BoardProps = {
       ...board,
-      columns: board.columns.map((column) =>
-        column.id === columnId
-          ? { ...column, cards: [...column.cards, newCard] }
-          : column,
-      ),
+      columns: updatedColumns
     };
 
     saveBoard(updatedBoard);
@@ -36,14 +38,16 @@ export const useBoardActions = (
   };
 
   const handleUpdateCard = (updatedCard: CardProps) => {
+    const updatedColumns = board.columns.map((column) => ({
+      ...column,
+      cards: column.cards.map((card) =>
+        card.id === updatedCard.id ? updatedCard : card,
+      )
+    }));
+
     const updatedBoard: BoardProps = {
       ...board,
-      columns: board.columns.map((column) => ({
-        ...column,
-        cards: column.cards.map((card) =>
-          card.id === updatedCard.id ? updatedCard : card,
-        ),
-      })),
+      columns: updatedColumns
     };
 
     saveBoard(updatedBoard);
@@ -51,12 +55,14 @@ export const useBoardActions = (
   };
 
   const handleDeleteCard = (deletedCardId: string) => {
+    const updatedColumns = board.columns.map((column) => ({
+      ...column,
+      cards: column.cards.filter((card) => card.id !== deletedCardId)
+    }));
+
     const updatedBoard: BoardProps = {
       ...board,
-      columns: board.columns.map((column) => ({
-        ...column,
-        cards: column.cards.filter((card) => card.id !== deletedCardId),
-      })),
+      columns: updatedColumns
     };
 
     saveBoard(updatedBoard);
@@ -68,11 +74,13 @@ export const useBoardActions = (
     columnId: string,
     newColumnTitle: string,
   ) => {
+    const updatedColumns = board.columns.map((column) =>
+      column.id === columnId ? { ...column, title: newColumnTitle } : column
+    );
+
     const updatedBoard: BoardProps = {
       ...board,
-      columns: board.columns.map((column) =>
-        column.id === columnId ? { ...column, title: newColumnTitle } : column,
-      ),
+      columns: updatedColumns
     };
 
     saveBoard(updatedBoard);

@@ -32,13 +32,15 @@ export const useSelectedCardActions = (
     updatedCommentId: string,
     updatedText: string,
   ) => {
+    const updatedComments = currentCard.comments.map((comment) =>
+      comment.id === updatedCommentId
+        ? { ...comment, text: updatedText }
+        : comment,
+    );
+    
     const updatedCard: CardProps = {
       ...currentCard,
-      comments: currentCard.comments.map((comment) =>
-        comment.id === updatedCommentId
-          ? { ...comment, text: updatedText }
-          : comment,
-      ),
+      comments: updatedComments
     };
 
     setCurrentCard(updatedCard);
@@ -59,12 +61,12 @@ export const useSelectedCardActions = (
 
   const handleAddComment = (text: string) => {
     const newComment: CommentProps = {
-      id: Date.now().toString(),
+      id: crypto.randomUUID(),
       text,
       author: currentCard.author || "Any user",
       createdData: new Date(Date.now()),
-      handleUpdate: handleUpdateComment,
-      handleDelete: handleDeleteComment,
+      onUpdate: handleUpdateComment,
+      onDelete: handleDeleteComment,
     };
 
     const updatedCard: CardProps = {

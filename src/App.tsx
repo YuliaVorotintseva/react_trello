@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { getBoard, getUser, saveUser } from "./storage";
 import type { BoardProps, UserProps } from "./shared/api/types";
@@ -9,31 +9,23 @@ import { Header } from "./components/Header/Header";
 const App = () => {
   const [user, setUser] = useState<UserProps | null>(null);
   const [board, setBoard] = useState<BoardProps>(getBoard());
-  const [showUserSignIn, setShowUserSignIn] = useState(false);
-
-  useEffect(() => {
-    const userFromStore = getUser();
-    if (!userFromStore) {
-      setShowUserSignIn(true);
-    } else {
-      setUser(userFromStore);
-    }
-  }, []);
+  const [isAuth, setIsAuth] = useState(() => !getUser());
 
   const handleSaveUser = (name: string) => {
     const newUser = { id: Date.now().toString(), name };
     setUser(newUser);
     saveUser(newUser);
-    setShowUserSignIn(false);
+    setIsAuth(false);
   };
 
-  return showUserSignIn ? (
-    <SignInModal saveUser={handleSaveUser} />
-  ) : (
-    <>
-      <Header user={user} />
-      <Board board={board} user={user} handleBoardChange={setBoard} />
-    </>
+  return (
+    (isAuth && <SignInModal saveUser={handleSaveUser} />) ||
+    (!isAuth && (
+      <>
+        <Header user={user} />
+        <Board board={board} user={user} onBoardChange={setBoard} />
+      </>
+    ))
   );
 };
 

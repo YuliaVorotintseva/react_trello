@@ -12,18 +12,18 @@ import styles from "./SelectedCard.module.css";
 export type SelectedCardPropsType = {
   card: CardProps;
   columnTitle: string;
-  handleUpdate: (updatedCard: CardProps) => void;
-  handleClose: () => void;
-  handleDelete: (cardId: string) => void;
+  onUpdate: (updatedCard: CardProps) => void;
+  onClose: () => void;
+  onDelete: (cardId: string) => void;
 };
 
 export const SelectedCard: FC<SelectedCardPropsType> = ({
   card,
   columnTitle,
-  handleUpdate,
-  handleClose,
-  handleDelete,
-}: SelectedCardPropsType) => {
+  onUpdate,
+  onClose,
+  onDelete,
+}) => {
   const {
     currentCard,
     handleChangeTitle,
@@ -31,27 +31,27 @@ export const SelectedCard: FC<SelectedCardPropsType> = ({
     handleAddComment,
     handleUpdateComment,
     handleDeleteComment,
-  } = useSelectedCardActions(card, handleUpdate);
+  } = useSelectedCardActions(card, onUpdate);
 
   useEffect(() => {
     const handleKeydown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") handleClose();
+      if (event.key === "Escape") onClose();
     };
 
     window.addEventListener("keydown", handleKeydown);
     return () => window.removeEventListener("keydown", handleKeydown);
-  }, [handleClose]);
+  }, [onClose]);
 
   return (
     <div className={styles.overlay}>
       <div className={styles.modal__selected_card}>
-        <button className={styles.modal__close_btn} onClick={handleClose}>
+        <button className={styles.modal__close_btn} onClick={onClose}>
           x
         </button>
         <div className={styles.modal__header}>
           <TitleEditor
             currentText={currentCard.title}
-            handleUpdate={handleChangeTitle}
+            onUpdate={handleChangeTitle}
           />
           <br />
           <p>Column: {columnTitle}</p>
@@ -62,7 +62,7 @@ export const SelectedCard: FC<SelectedCardPropsType> = ({
           <p>Description:</p>
           <DescriptionEditor
             currentText={currentCard.description}
-            handleUpdate={handleChangeDescription}
+            onUpdate={handleChangeDescription}
           />
           <br />
           <h3>Comments: {currentCard.comments.length}</h3>
@@ -75,22 +75,22 @@ export const SelectedCard: FC<SelectedCardPropsType> = ({
                 text={comment.text}
                 author={comment.author}
                 createdData={comment.createdData}
-                handleUpdate={handleUpdateComment}
-                handleDelete={handleDeleteComment}
+                onUpdate={handleUpdateComment}
+                onDelete={handleDeleteComment}
               />
             ))}
           </div>
           <br />
-          <CommentCreator handleAddComment={handleAddComment} />
+          <CommentCreator onAddComment={handleAddComment} />
         </div>
         <br />
         <div className={styles.modal__footer}>
-          <button className={styles.modal__save_btn} onClick={handleClose}>
+          <button className={styles.modal__save_btn} onClick={onClose}>
             Save
           </button>
           <button
             className={styles.modal__delete_btn}
-            onClick={() => handleDelete(currentCard.id)}
+            onClick={() => onDelete(currentCard.id)}
           >
             Delete card
           </button>

@@ -10,14 +10,10 @@ import styles from "./Board.module.css";
 export type BoardPropsType = {
   board: BoardProps;
   user: UserProps | null;
-  handleBoardChange: (board: BoardProps) => void;
+  onBoardChange: (board: BoardProps) => void;
 };
 
-export const Board: FC<BoardPropsType> = ({
-  board,
-  user,
-  handleBoardChange,
-}: BoardPropsType) => {
+export const Board: FC<BoardPropsType> = ({ board, user, onBoardChange }) => {
   const [selectedCard, setSelectedCard] = useState<CardProps | null>(null);
   const {
     handleAddCard,
@@ -25,7 +21,7 @@ export const Board: FC<BoardPropsType> = ({
     handleUpdateCard,
     handleDeleteCard,
     handleChangeColumnTitle,
-  } = useBoardActions(board, user, handleBoardChange, setSelectedCard);
+  } = useBoardActions(board, user, onBoardChange, setSelectedCard);
 
   return (
     <div className={styles.board}>
@@ -36,9 +32,9 @@ export const Board: FC<BoardPropsType> = ({
             id={column.id}
             title={column.title}
             cards={column.cards}
-            handleChangeColumnTitle={handleChangeColumnTitle}
-            handleAddCard={handleAddCard}
-            handleSelectCard={handleSelectCard}
+            onChangeColumnTitle={handleChangeColumnTitle}
+            onAddCard={handleAddCard}
+            onSelectCard={handleSelectCard}
           />
         ))}
 
@@ -50,9 +46,9 @@ export const Board: FC<BoardPropsType> = ({
                 (column) => column.id === selectedCard.columnId,
               )?.title || ""
             }
-            handleUpdate={handleUpdateCard}
-            handleClose={() => setSelectedCard(null)}
-            handleDelete={handleDeleteCard}
+            onUpdate={handleUpdateCard}
+            onClose={() => setSelectedCard(null)}
+            onDelete={handleDeleteCard}
           />
         )}
       </div>

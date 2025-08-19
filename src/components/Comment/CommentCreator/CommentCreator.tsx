@@ -3,17 +3,17 @@ import { useState, type FC } from "react";
 import styles from "./CommentCreator.module.css";
 
 export type CommentCreatorPropsType = {
-  handleAddComment: (text: string) => void;
+  onAddComment: (text: string) => void;
 };
 
 export const CommentCreator: FC<CommentCreatorPropsType> = ({
-  handleAddComment,
-}: CommentCreatorPropsType) => {
+  onAddComment,
+}) => {
   const [newComment, setNewComment] = useState("");
 
   const handleCreateNewComment = () => {
     if (newComment.trim()) {
-      handleAddComment(newComment.trim());
+      onAddComment(newComment.trim());
       setNewComment("");
     }
   };

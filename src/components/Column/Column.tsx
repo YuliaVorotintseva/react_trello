@@ -10,27 +10,27 @@ export const Column: FC<ColumnProps> = ({
   id,
   title,
   cards,
-  handleChangeColumnTitle,
-  handleAddCard,
-  handleSelectCard,
-}: ColumnProps) => {
+  onChangeColumnTitle,
+  onAddCard,
+  onSelectCard,
+}) => {
   const handleChangeTitle = (newTitle: string) =>
-    handleChangeColumnTitle(id, newTitle);
+    onChangeColumnTitle(id, newTitle);
 
   return (
     <div className={styles.column}>
       <div className={styles.column__header}>
-        <TitleEditor currentText={title} handleUpdate={handleChangeTitle} />
+        <TitleEditor currentText={title} onUpdate={handleChangeTitle} />
       </div>
       <div className={styles.column__body}>
         {cards.map((card) => (
-          <Card key={card.id} card={card} handleOnClick={handleSelectCard} />
+          <Card key={card.id} card={card} handleOnClick={onSelectCard} />
         ))}
       </div>
       <div className={styles.column__footer}>
         <button
           className={styles.column__footer_btn}
-          onClick={() => handleAddCard(id)}
+          onClick={() => onAddCard(id)}
         >
           + Add another card
         </button>
