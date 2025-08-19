@@ -1,11 +1,11 @@
 .description__editor_textarea {
-    border-radius: 5px;
-    padding: 10px;
-    width: 27.5vw;
-    height: 100px;
-    font-size: var(--font-size-xl);
+  border-radius: 5px;
+  padding: 10px;
+  width: 27.5vw;
+  height: 100px;
+  font-size: var(--font-size-xl);
 }
 
 .description__editor_p {
-    cursor: pointer;
+  cursor: pointer;
 }

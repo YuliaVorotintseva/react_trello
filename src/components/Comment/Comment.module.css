@@ -1,33 +1,33 @@
 .comment__textarea {
-    border-radius: 5px;
-    padding: 10px;
-    width: 27.5vw;
-    height: 100px;
-    font-size: var(--font-size-xl);
+  border-radius: 5px;
+  padding: 10px;
+  width: 27.5vw;
+  height: 100px;
+  font-size: var(--font-size-xl);
 }
 
 .comment__footer {
-    display: flex;
-    justify-content: space-between;
+  display: flex;
+  justify-content: space-between;
 }
 
 .comment__btn_edit,
 .comment__btn_save,
 .comment__btn_delete {
-    color: gray;
-    border: none;
-    background-color: inherit;
-    font-size: var(--font-size-1xl);
+  color: gray;
+  border: none;
+  background-color: inherit;
+  font-size: var(--font-size-1xl);
 }
 
 .comment__btn_edit:hover {
-    color: black;
+  color: black;
 }
 
 .comment__btn_save:hover {
-    color: deepskyblue;
+  color: deepskyblue;
 }
 
 .comment__btn_delete:hover {
-    color: brown;
+  color: brown;
 }

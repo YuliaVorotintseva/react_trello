@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState } from "react";
 
-import { getBoard, getUser, saveUser } from './storage';
-import type { BoardProps, UserProps } from './shared/api/types';
-import { SignInModal } from './components/SignInModal/SignInModal';
-import { Board } from './components/Board/Board';
-import { Header } from './components/Header/Header';
+import { getBoard, getUser, saveUser } from "./storage";
+import type { BoardProps, UserProps } from "./shared/api/types";
+import { SignInModal } from "./components/SignInModal/SignInModal";
+import { Board } from "./components/Board/Board";
+import { Header } from "./components/Header/Header";
 
 const App = () => {
   const [user, setUser] = useState<UserProps | null>(null);
@@ -25,16 +25,16 @@ const App = () => {
     setUser(newUser);
     saveUser(newUser);
     setShowUserSignIn(false);
-  }
+  };
 
   return showUserSignIn ? (
     <SignInModal saveUser={handleSaveUser} />
   ) : (
     <>
-    <Header user={user}/>
-    <Board board={board} user={user} handleBoardChange={setBoard} />
+      <Header user={user} />
+      <Board board={board} user={user} handleBoardChange={setBoard} />
     </>
-  )
-}
+  );
+};
 
 export default App;

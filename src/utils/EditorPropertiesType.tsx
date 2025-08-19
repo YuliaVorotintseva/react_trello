@@ -1,4 +1,4 @@
 export type EditorPropsType = {
-    currentText: string;
-    handleUpdate: (editedText: string) => void;
-}
+  currentText: string;
+  handleUpdate: (editedText: string) => void;
+};
