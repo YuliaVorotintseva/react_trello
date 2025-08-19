@@ -5,17 +5,19 @@ import { TitleEditor } from "../../utils/TitleEditor/TitleEditor";
 import type { ColumnProps } from "../../shared/api/types";
 
 import styles from "./Column.module.css";
+import { addCard, updateColumnTitle } from "../../app/reducers/boardSlice";
+import { useAppSelector } from "../../app/hooks/useAppSelector";
 
 export const Column: FC<ColumnProps> = ({
   id,
   title,
   cards,
-  handleChangeColumnTitle,
-  handleAddCard,
-  handleSelectCard,
-}: ColumnProps) => {
+  onSelectCard
+}) => {
+  const user = useAppSelector(state => state.user.currentUser);
+
   const handleChangeTitle = (newTitle: string) =>
-    handleChangeColumnTitle(id, newTitle);
+    updateColumnTitle({ columnId: id, newTitle });
 
   return (
     <div className={styles.column}>
@@ -24,13 +26,13 @@ export const Column: FC<ColumnProps> = ({
       </div>
       <div className={styles.column__body}>
         {cards.map((card) => (
-          <Card key={card.id} card={card} handleOnClick={handleSelectCard} />
+          <Card key={card.id} card={card} onClick={onSelectCard} />
         ))}
       </div>
       <div className={styles.column__footer}>
         <button
           className={styles.column__footer_btn}
-          onClick={() => handleAddCard(id)}
+          onClick={() => addCard({ columnId: id , user})}
         >
           + Add another card
         </button>

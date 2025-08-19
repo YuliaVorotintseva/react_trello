@@ -8,8 +8,8 @@ export interface CommentProps {
   text: string;
   author: string;
   createdData: Date;
-  handleUpdate?: (updatedCommentId: string, updatedText: string) => void;
-  handleDelete?: (commentId: string) => void;
+  onUpdate: (commentId: string, newCommentText: string) => void;
+  onDelete: (commentId: string) => void;
 }
 
 export interface CardProps {
@@ -17,7 +17,7 @@ export interface CardProps {
   columnId: string;
   title: string;
   description: string;
-  author: string;
+  author: string | undefined;
   comments: CommentProps[];
 }
 
@@ -25,9 +25,7 @@ export interface ColumnProps {
   id: string;
   title: string;
   cards: CardProps[];
-  handleSelectCard?: (card: CardProps) => void;
-  handleAddCard?: (columnId: string) => void;
-  handleChangeColumnTitle?: (columnId: string, newColumnTitle: string) => void;
+  onSelectCard: (card: CardProps) => void;
 }
 
 export interface BoardProps {

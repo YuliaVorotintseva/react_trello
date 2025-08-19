@@ -1,13 +1,13 @@
 import { useState, type FC } from "react";
 
-import type { EditorPropsType } from "../EditorPropertiesType";
+import type { EditorPropsType } from "../EditorPropsType";
 
 import styles from "./TitleEditor.module.css";
 
 export const TitleEditor: FC<EditorPropsType> = ({
   currentText,
   handleUpdate,
-}: EditorPropsType) => {
+}) => {
   const [newTitle, setNewTitle] = useState(currentText);
   const [isEditing, setIsEditing] = useState(false);
 

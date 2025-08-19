@@ -4,7 +4,7 @@ import { Comment } from "../../Comment/Comment";
 import { CommentCreator } from "../../Comment/CommentCreator/CommentCreator";
 import { TitleEditor } from "../../../utils/TitleEditor/TitleEditor";
 import { DescriptionEditor } from "../../../utils/DescriptionEditor/DescriptionEditor";
-import { useSelectedCardActions } from "../../../utils/hooks/useSelectedCardActions";
+import { addComment, deleteCard, deleteComment, updateCard, updateComment } from "../../../app/reducers/boardSlice";
 import type { CardProps } from "../../../shared/api/types";
 
 import styles from "./SelectedCard.module.css";
@@ -12,71 +12,67 @@ import styles from "./SelectedCard.module.css";
 export type SelectedCardPropsType = {
   card: CardProps;
   columnTitle: string;
-  handleUpdate: (updatedCard: CardProps) => void;
-  handleClose: () => void;
-  handleDelete: (cardId: string) => void;
+  onClose: () => void;
 };
 
 export const SelectedCard: FC<SelectedCardPropsType> = ({
   card,
   columnTitle,
-  handleUpdate,
-  handleClose,
-  handleDelete,
-}: SelectedCardPropsType) => {
-  const {
-    currentCard,
-    handleChangeTitle,
-    handleChangeDescription,
-    handleAddComment,
-    handleUpdateComment,
-    handleDeleteComment,
-  } = useSelectedCardActions(card, handleUpdate);
-
+  onClose
+}) => {
   useEffect(() => {
     const handleKeydown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") handleClose();
+      if (event.key === "Escape") onClose();
     };
 
     window.addEventListener("keydown", handleKeydown);
     return () => window.removeEventListener("keydown", handleKeydown);
-  }, [handleClose]);
+  }, [onClose]);
+
+  const handleAddComment = (commentText: string) =>
+    addComment({ columnId: card.columnId, cardId: card.id, commentText });
+
+  const handleUpdateComment = (commentId: string, newCommentText: string) =>
+    updateComment({ columnId: card.columnId, cardId: card.id, commentId, newCommentText });
+
+  const handleDeleteComment = (commentId: string) =>
+    deleteComment({ columnId: card.columnId, cardId: card.id, commentId });
 
   return (
     <div className={styles.overlay}>
       <div className={styles.modal__selected_card}>
-        <button className={styles.modal__close_btn} onClick={handleClose}>
+        <button className={styles.modal__close_btn} onClick={onClose}>
           x
         </button>
         <div className={styles.modal__header}>
           <TitleEditor
-            currentText={currentCard.title}
-            handleUpdate={handleChangeTitle}
+            currentText={card.title}
+            handleUpdate={() => updateCard(card)}
           />
           <br />
           <p>Column: {columnTitle}</p>
         </div>
         <div className={styles.modal__body}>
-          <p>Author: {currentCard.author}</p>
+          <p>Author: {card.author}</p>
           <br />
           <p>Description:</p>
           <DescriptionEditor
-            currentText={currentCard.description}
-            handleUpdate={handleChangeDescription}
+            currentText={card.description}
+            handleUpdate={() => updateCard(card)}
           />
           <br />
-          <h3>Comments: {currentCard.comments.length}</h3>
+          <h3>Comments: {card.comments.length}</h3>
           <br />
           <div className={styles.modal__body_comments}>
-            {currentCard.comments.map((comment) => (
+            {card.comments.map((comment) => (
               <Comment
                 key={comment.id}
                 id={comment.id}
                 text={comment.text}
                 author={comment.author}
                 createdData={comment.createdData}
-                handleUpdate={handleUpdateComment}
-                handleDelete={handleDeleteComment}
+                onUpdate={handleUpdateComment}
+                onDelete={handleDeleteComment}
               />
             ))}
           </div>
@@ -85,12 +81,12 @@ export const SelectedCard: FC<SelectedCardPropsType> = ({
         </div>
         <br />
         <div className={styles.modal__footer}>
-          <button className={styles.modal__save_btn} onClick={handleClose}>
+          <button className={styles.modal__save_btn} onClick={onClose}>
             Save
           </button>
           <button
             className={styles.modal__delete_btn}
-            onClick={() => handleDelete(currentCard.id)}
+            onClick={() => deleteCard({ columnId: card.columnId, deletedCardId: card.id })}
           >
             Delete card
           </button>

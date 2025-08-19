@@ -20,6 +20,7 @@ export const Board = () => {
             id={column.id}
             title={column.title}
             cards={column.cards}
+            onSelectCard={() => { }}
           />
         ))}
 
@@ -31,7 +32,7 @@ export const Board = () => {
                 (column) => column.id === selectedCard.columnId,
               )?.title || ""
             }
-            handleClose={() => setSelectedCard(null)}
+            onClose={() => setSelectedCard(null)}
           />
         )}
       </div>

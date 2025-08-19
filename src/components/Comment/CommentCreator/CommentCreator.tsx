@@ -8,7 +8,7 @@ export type CommentCreatorPropsType = {
 
 export const CommentCreator: FC<CommentCreatorPropsType> = ({
   handleAddComment,
-}: CommentCreatorPropsType) => {
+}) => {
   const [newComment, setNewComment] = useState("");
 
   const handleCreateNewComment = () => {

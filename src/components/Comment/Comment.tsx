@@ -9,15 +9,15 @@ export const Comment: FC<CommentProps> = ({
   text,
   author,
   createdData,
-  handleUpdate,
-  handleDelete,
+  onUpdate,
+  onDelete,
 }: CommentProps) => {
   const [currentText, setCurrentText] = useState(text);
   const [isEditing, setIsEditing] = useState(false);
 
   const handleUpdateCurrentText = () => {
     if (currentText.trim()) {
-      handleUpdate(id, currentText.trim());
+      onUpdate(id, currentText.trim());
       setIsEditing(false);
     }
   };
@@ -56,7 +56,7 @@ export const Comment: FC<CommentProps> = ({
             </button>
             <button
               className={styles.comment__btn_delete}
-              onClick={() => handleDelete(id)}
+              onClick={() => onDelete(id)}
             >
               Delete
             </button>

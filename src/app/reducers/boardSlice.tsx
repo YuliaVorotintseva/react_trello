@@ -9,10 +9,10 @@ import type {
 
 const initialState: BoardProps = {
   columns: [
-    { id: "0", title: "TODO", cards: [] },
-    { id: "1", title: "In Progress", cards: [] },
-    { id: "2", title: "Testing", cards: [] },
-    { id: "3", title: "Done", cards: [] },
+    { id: crypto.randomUUID(), title: "TODO", cards: [] },
+    { id: crypto.randomUUID(), title: "In Progress", cards: [] },
+    { id: crypto.randomUUID(), title: "Testing", cards: [] },
+    { id: crypto.randomUUID(), title: "Done", cards: [] },
   ],
 };
 
@@ -35,7 +35,7 @@ const boardSlice = createSlice({
     },
     addCard(
       state,
-      action: PayloadAction<{ columnId: string; user: UserProps }>,
+      action: PayloadAction<{ columnId: string; user: UserProps | null }>,
     ) {
       const { columnId, user } = action.payload;
       const currentColumn = state.columns.find(
@@ -43,15 +43,17 @@ const boardSlice = createSlice({
       );
 
       const newCard: CardProps = {
-        id: Date.now().toString(),
+        id: crypto.randomUUID(),
         columnId,
         title: "New card",
         description: "",
-        author: user.name,
+        author: user?.name,
         comments: [],
       };
 
-      currentColumn?.cards.push(newCard);
+      if (currentColumn) {
+        currentColumn.cards.push(newCard);
+      }
     },
     updateCard(state, action: PayloadAction<CardProps>) {
       const updatedCard = action.payload;
@@ -100,13 +102,15 @@ const boardSlice = createSlice({
         );
 
         const newComment: CommentProps = {
-          id: Date.now().toString(),
+          id: crypto.randomUUID(),
           text: commentText,
           author: currentCard?.author || "Any user",
-          createdData: new Date(Date.now()),
+          createdData: new Date(Date.now())
         };
 
-        currentCard?.comments.push(newComment);
+        if (currentCard) {
+          currentCard.comments.push(newComment);
+        }
       }
     },
     updateComment(
@@ -127,9 +131,11 @@ const boardSlice = createSlice({
         const currentCard = currentColumn.cards.find(
           (card) => card.id === cardId,
         );
+
         const currentComment = currentCard?.comments.find(
           (comment) => comment.id === commentId,
         );
+
         if (currentComment) {
           currentComment.text = newCommentText;
         }
@@ -152,6 +158,7 @@ const boardSlice = createSlice({
         const currentCard = currentColumn.cards.find(
           (card) => card.id === cardId,
         );
+
         if (currentCard) {
           currentCard.comments = currentCard.comments.filter(
             (comment) => comment.id !== commentId,

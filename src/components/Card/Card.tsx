@@ -6,14 +6,14 @@ import styles from "./Card.module.css";
 
 export type CardPropsType = {
   card: CardProps;
-  handleOnClick: (card: CardProps) => void;
+  onClick: (card: CardProps) => void;
 };
 
 export const Card: FC<CardPropsType> = ({
   card,
-  handleOnClick,
-}: CardPropsType) => (
-  <div className={styles.card} onClick={() => handleOnClick(card)}>
+  onClick,
+}) => (
+  <div className={styles.card} onClick={() => onClick(card)}>
     <p className={styles.card__title}>{card.title}</p>
     <br />
     <p className={styles.card__description}>{card.description}</p>
