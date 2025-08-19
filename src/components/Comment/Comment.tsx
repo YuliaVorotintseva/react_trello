@@ -3,6 +3,11 @@ import { useState, type FC } from "react";
 import type { CommentProps } from "../../shared/api/types";
 
 import styles from "./Comment.module.css";
+import { Controller, useForm } from "react-hook-form";
+
+type EditCommentFormData = {
+  newCommentText: string;
+};
 
 export const Comment: FC<CommentProps> = ({
   id,
@@ -11,13 +16,15 @@ export const Comment: FC<CommentProps> = ({
   createdData,
   onUpdate,
   onDelete,
-}: CommentProps) => {
-  const [currentText, setCurrentText] = useState(text);
+}) => {
+  const {
+    control, handleSubmit, formState: { isSubmitting }
+  } = useForm<EditCommentFormData>({ defaultValues: { newCommentText: text } });
   const [isEditing, setIsEditing] = useState(false);
 
-  const handleUpdateCurrentText = () => {
-    if (currentText.trim()) {
-      onUpdate(id, currentText.trim());
+  const handleUpdateCurrentText = (data: EditCommentFormData) => {
+    if (data.newCommentText.trim()) {
+      onUpdate(id, data.newCommentText.trim());
       setIsEditing(false);
     }
   };
@@ -25,20 +32,30 @@ export const Comment: FC<CommentProps> = ({
   return (
     <div className={styles.comment}>
       {isEditing ? (
-        <>
-          <textarea
-            className={styles.comment__textarea}
-            value={currentText}
-            onChange={(event) => setCurrentText(event.target.value)}
-            autoFocus
+        <form onSubmit={handleSubmit(handleUpdateCurrentText)}>
+          <Controller
+            name="newCommentText"
+            control={control}
+            rules={{
+              required: "Comment text is required",
+              validate: (value) => value.trim().length > 0 || "Comment cannot be empty",
+            }}
+            render={({ field }) => (
+              <textarea
+                {...field}
+                className={styles.comment__textarea}
+                autoFocus
+              />
+            )}
           />
           <button
             className={styles.comment__btn_save}
-            onClick={handleUpdateCurrentText}
+            type="submit"
+            disabled={isSubmitting}
           >
-            Save changes
+            {isSubmitting ? "Saving..." : "Save changes"}
           </button>
-        </>
+        </form>
       ) : (
         <>
           <hr />

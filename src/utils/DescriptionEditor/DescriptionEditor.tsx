@@ -3,34 +3,51 @@ import { useState, type FC } from "react";
 import type { EditorPropsType } from "../EditorPropsType";
 
 import styles from "./DescriptionEditor.module.css";
+import { Controller, useForm } from "react-hook-form";
+
+type DescriptionFormData = {
+  newDescription: string;
+};
 
 export const DescriptionEditor: FC<EditorPropsType> = ({
   currentText,
   onUpdate,
 }) => {
-  const [newDescription, setNewDescription] = useState(currentText);
+  const {
+    control, handleSubmit, reset
+  } = useForm<DescriptionFormData>({ defaultValues: { newDescription: currentText } });
   const [isEditing, setIsEditing] = useState(true);
 
-  const handleOnChange = () => {
-    onUpdate(newDescription);
+  const handleOnChange = (data: DescriptionFormData) => {
+    onUpdate(data.newDescription);
     setIsEditing(false);
   };
 
   return isEditing ? (
-    <textarea
-      className={styles.description__editor_textarea}
-      value={newDescription}
-      onChange={(event) => setNewDescription(event.target.value)}
-      onBlur={handleOnChange}
-      onKeyDown={(event) => event.key === "Enter" && handleOnChange()}
-      placeholder="Write more details here"
-    />
+    <form onSubmit={handleSubmit(handleOnChange)}>
+      <Controller
+        name="newDescription"
+        control={control}
+        render={({ field }) => (
+          <textarea
+            {...field}
+            className={styles.description__editor_textarea}
+            placeholder="Write more details here"
+            onBlur={handleSubmit(handleOnChange)}
+            onKeyDown={event => event.key === "Enter" && handleSubmit(handleOnChange)()}
+          />
+        )}
+      />
+    </form>
   ) : (
     <p
       className={styles.description__editor_p}
-      onClick={() => setIsEditing(true)}
+      onClick={() => {
+        setIsEditing(true);
+        reset({ newDescription: currentText });
+      }}
     >
-      {newDescription || "Some details"}
+      {currentText || "Some details"}
     </p>
   );
 };
