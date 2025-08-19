@@ -1,10 +1,10 @@
-import { Provider } from 'react-redux';
-import { PersistGate } from 'redux-persist/lib/integration/react';
+import { Provider } from "react-redux";
+import { PersistGate } from "redux-persist/lib/integration/react";
 
-import { SignInModal } from './components/SignInModal/SignInModal';
-import { Board } from './components/Board/Board';
-import { Header } from './components/Header/Header';
-import { persistor, store } from './app/store';
+import { SignInModal } from "./components/SignInModal/SignInModal";
+import { Board } from "./components/Board/Board";
+import { Header } from "./components/Header/Header";
+import { persistor, store } from "./app/store";
 
 const App = () => (
   <Provider store={store}>
@@ -14,6 +14,6 @@ const App = () => (
       <Board />
     </PersistGate>
   </Provider>
-)
+);
 
 export default App;

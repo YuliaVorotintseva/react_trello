@@ -15,7 +15,8 @@
 
 @font-face {
   font-family: "Roboto";
-  src: url("../public/fonts/woff2/Roboto-Regular.woff2") format("woff2"),
+  src:
+    url("../public/fonts/woff2/Roboto-Regular.woff2") format("woff2"),
     url("../public/fonts/ttf/Roboto-Regular.ttf");
   font-weight: 400;
   font-display: swap;
@@ -23,7 +24,8 @@
 
 @font-face {
   font-family: "Roboto";
-  src: url("../public/fonts/woff2/Roboto-Bold.woff2") format("woff2"),
+  src:
+    url("../public/fonts/woff2/Roboto-Bold.woff2") format("woff2"),
     url("../public/fonts/ttf/Roboto-Bold.ttf") format("ttf");
   font-weight: 700;
   font-display: swap;

@@ -6,21 +6,21 @@ import userReducer from "./reducers/userSlice";
 import boardReducer from "./reducers/boardSlice";
 
 const userPersistConfig = {
-    key: "user",
-    storage
-}
+  key: "user",
+  storage,
+};
 
 const boardPersistConfig = {
-    key: "board",
-    storage
-}
+  key: "board",
+  storage,
+};
 
 export const store = configureStore({
-    reducer: {
-        user: persistReducer(userPersistConfig, userReducer),
-        board: persistReducer(boardPersistConfig, boardReducer)
-    }
-})
+  reducer: {
+    user: persistReducer(userPersistConfig, userReducer),
+    board: persistReducer(boardPersistConfig, boardReducer),
+  },
+});
 
 export const persistor = persistStore(store);
 export type RootState = ReturnType<typeof store.getState>;
