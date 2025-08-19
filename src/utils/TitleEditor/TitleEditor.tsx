@@ -1,18 +1,18 @@
 import { useState, type FC } from "react";
+import { Controller, useForm } from "react-hook-form";
 
 import type { EditorPropsType } from "../EditorPropsType";
 
 import styles from "./TitleEditor.module.css";
-import { Controller, useForm } from "react-hook-form";
 
 type TitleFormData = {
   newTitle: string;
 };
 
 export const TitleEditor: FC<EditorPropsType> = ({ currentText, onUpdate }) => {
-  const {
-    control, handleSubmit, reset
-  } = useForm<TitleFormData>({ defaultValues: { newTitle: currentText } });
+  const { control, handleSubmit, reset } = useForm<TitleFormData>({
+    defaultValues: { newTitle: currentText },
+  });
   const [isEditing, setIsEditing] = useState(false);
 
   const handleOnChange = (data: TitleFormData) => {
@@ -29,7 +29,8 @@ export const TitleEditor: FC<EditorPropsType> = ({ currentText, onUpdate }) => {
         control={control}
         rules={{
           required: "Title is required",
-          validate: (value) => value.trim().length > 0 || "Title cannot be empty",
+          validate: (value) =>
+            value.trim().length > 0 || "Title cannot be empty",
         }}
         render={({ field }) => (
           <input
@@ -38,7 +39,9 @@ export const TitleEditor: FC<EditorPropsType> = ({ currentText, onUpdate }) => {
             type="text"
             placeholder="Write new title here"
             onBlur={handleSubmit(handleOnChange)}
-            onKeyDown={event => event.key === "Enter" && handleSubmit(handleOnChange)}
+            onKeyDown={(event) =>
+              event.key === "Enter" && handleSubmit(handleOnChange)
+            }
             autoFocus
           />
         )}

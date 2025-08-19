@@ -8,15 +8,18 @@ export type CommentCreatorPropsType = {
 };
 
 type CommentFormData = {
-  commentText: string
-}
+  commentText: string;
+};
 
 export const CommentCreator: FC<CommentCreatorPropsType> = ({
   handleAddComment,
 }) => {
   const {
-    control, handleSubmit, reset, formState: { isSubmitting }
-  } = useForm<CommentFormData>({ defaultValues: { commentText: "" } })
+    control,
+    handleSubmit,
+    reset,
+    formState: { isSubmitting },
+  } = useForm<CommentFormData>({ defaultValues: { commentText: "" } });
 
   const handleCreateNewComment = (data: CommentFormData) => {
     if (data.commentText.trim()) {
@@ -33,14 +36,16 @@ export const CommentCreator: FC<CommentCreatorPropsType> = ({
           control={control}
           rules={{
             required: "Comment is required",
-            validate: (value) => value.trim().length > 0 || "Comment cannot be empty"
+            validate: (value) =>
+              value.trim().length > 0 || "Comment cannot be empty",
           }}
           render={({ field }) => (
             <textarea
               {...field}
               className={styles.comment__creator_textarea}
               placeholder="Write your comment here"
-            />)}
+            />
+          )}
         />
         <button
           className={styles.creator__save_btn}

@@ -1,9 +1,9 @@
 import { useState, type FC } from "react";
+import { Controller, useForm } from "react-hook-form";
 
 import type { CommentProps } from "../../shared/api/types";
 
 import styles from "./Comment.module.css";
-import { Controller, useForm } from "react-hook-form";
 
 type EditCommentFormData = {
   newCommentText: string;
@@ -18,7 +18,9 @@ export const Comment: FC<CommentProps> = ({
   onDelete,
 }) => {
   const {
-    control, handleSubmit, formState: { isSubmitting }
+    control,
+    handleSubmit,
+    formState: { isSubmitting },
   } = useForm<EditCommentFormData>({ defaultValues: { newCommentText: text } });
   const [isEditing, setIsEditing] = useState(false);
 
@@ -38,7 +40,8 @@ export const Comment: FC<CommentProps> = ({
             control={control}
             rules={{
               required: "Comment text is required",
-              validate: (value) => value.trim().length > 0 || "Comment cannot be empty",
+              validate: (value) =>
+                value.trim().length > 0 || "Comment cannot be empty",
             }}
             render={({ field }) => (
               <textarea

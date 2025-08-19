@@ -11,7 +11,11 @@ export type UserSignInFormData = {
 
 export const SignInModal = () => {
   const dispatch = useAppDispatch();
-  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<UserSignInFormData>();
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<UserSignInFormData>();
 
   const onSubmit = (data: UserSignInFormData) => {
     dispatch(
@@ -31,15 +35,19 @@ export const SignInModal = () => {
           <input
             {...register("name", {
               required: "Name is required",
-              validate: (value) => value.trim().length > 0 || "Name cannot be empty or just spaces",
+              validate: (value) =>
+                value.trim().length > 0 ||
+                "Name cannot be empty or just spaces",
             })}
             type="text"
             placeholder="Write your name"
             autoFocus
           />
-          {errors.name && <p className={styles.error}>{errors.name.message}</p>}
+          {errors.name && (
+            <p className={styles.form__error_msg}>{errors.name.message}</p>
+          )}
           <button type="submit" disabled={isSubmitting}>
-            {isSubmitting ? 'Loading...' : 'Continue'}
+            {isSubmitting ? "Loading..." : "Continue"}
           </button>
         </form>
       </div>
