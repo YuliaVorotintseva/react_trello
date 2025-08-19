@@ -45,7 +45,7 @@ export const Comment: FC<CommentProps> = ({
           <br />
           <p>{text}</p>
           <p>Author: {author}</p>
-          <p>Created at: {createdData.toDateString()}</p>
+          <p>Created at: {createdData}</p>
           <br />
           <div className={styles.comment__footer}>
             <button

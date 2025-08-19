@@ -3,7 +3,7 @@ import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type {
   BoardProps,
   CardProps,
-  CommentProps,
+  SerializableComment,
   UserProps,
 } from "../../shared/api/types";
 
@@ -101,11 +101,11 @@ const boardSlice = createSlice({
           (card) => card.id === cardId,
         );
 
-        const newComment: CommentProps = {
+        const newComment: SerializableComment = {
           id: crypto.randomUUID(),
           text: commentText,
           author: currentCard?.author || "Any user",
-          createdData: new Date(Date.now())
+          createdData: new Date(Date.now()).toString(),
         };
 
         if (currentCard) {

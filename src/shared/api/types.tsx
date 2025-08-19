@@ -7,9 +7,16 @@ export interface CommentProps {
   id: string;
   text: string;
   author: string;
-  createdData: Date;
+  createdData: string;
   onUpdate: (commentId: string, newCommentText: string) => void;
   onDelete: (commentId: string) => void;
+}
+
+export interface SerializableComment {
+  id: string;
+  text: string;
+  author: string;
+  createdData: string;
 }
 
 export interface CardProps {
@@ -18,7 +25,7 @@ export interface CardProps {
   title: string;
   description: string;
   author: string | undefined;
-  comments: CommentProps[];
+  comments: Array<CommentProps | SerializableComment>;
 }
 
 export interface ColumnProps {
@@ -28,6 +35,12 @@ export interface ColumnProps {
   onSelectCard: (card: CardProps) => void;
 }
 
+export interface SerializableColumn {
+  id: string;
+  title: string;
+  cards: CardProps[];
+}
+
 export interface BoardProps {
-  columns: ColumnProps[];
+  columns: Array<ColumnProps | SerializableColumn>;
 }

@@ -9,10 +9,7 @@ export type CardPropsType = {
   onClick: (card: CardProps) => void;
 };
 
-export const Card: FC<CardPropsType> = ({
-  card,
-  onClick,
-}) => (
+export const Card: FC<CardPropsType> = ({ card, onClick }) => (
   <div className={styles.card} onClick={() => onClick(card)}>
     <p className={styles.card__title}>{card.title}</p>
     <br />

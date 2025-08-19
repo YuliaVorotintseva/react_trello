@@ -8,17 +8,17 @@ import { persistor, store } from "./app/store";
 import { useAppSelector } from "./app/hooks/useAppSelector";
 
 const App = () => {
-  const user = useAppSelector(state => state.user);
-  return (
-    !user.currentUser && <SignInModal /> ||
-    user.currentUser && (
-      <>
-        <Header />
-        <Board />
-      </>
-    )
-  )
-}
+  const isAuth = useAppSelector((state) => !state.user.currentUser);
+
+  return isAuth ? (
+    <SignInModal />
+  ) : (
+    <>
+      <Header />
+      <Board />
+    </>
+  );
+};
 
 const AppWrapper = () => (
   <Provider store={store}>
@@ -26,6 +26,6 @@ const AppWrapper = () => (
       <App />
     </PersistGate>
   </Provider>
-)
+);
 
 export default AppWrapper;

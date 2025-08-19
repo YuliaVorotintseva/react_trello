@@ -1,6 +1,7 @@
 import { configureStore } from "@reduxjs/toolkit";
 import {
-  persistReducer, persistStore,
+  persistReducer,
+  persistStore,
   FLUSH,
   REHYDRATE,
   PAUSE,
@@ -33,7 +34,7 @@ export const store = configureStore({
       serializableCheck: {
         ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
       },
-    })
+    }),
 });
 
 export const persistor = persistStore(store);

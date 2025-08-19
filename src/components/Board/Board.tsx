@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import type { CardProps } from "../../shared/api/types";
+import type { CardProps, ColumnProps } from "../../shared/api/types";
 import { useAppSelector } from "../../app/hooks/useAppSelector";
 import { SelectedCard } from "../Card/SelectedCard/SelectedCard";
 import { Column } from "../Column/Column";
@@ -14,13 +14,13 @@ export const Board = () => {
   return (
     <div className={styles.board}>
       <div className={styles.board__columns}>
-        {board.columns.map((column) => (
+        {board.columns.map((column: ColumnProps) => (
           <Column
             key={column.id}
             id={column.id}
             title={column.title}
             cards={column.cards}
-            onSelectCard={() => { }}
+            onSelectCard={setSelectedCard}
           />
         ))}
 
@@ -29,7 +29,7 @@ export const Board = () => {
             card={selectedCard}
             columnTitle={
               board.columns.find(
-                (column) => column.id === selectedCard.columnId,
+                (column: ColumnProps) => column.id === selectedCard.columnId,
               )?.title || ""
             }
             onClose={() => setSelectedCard(null)}

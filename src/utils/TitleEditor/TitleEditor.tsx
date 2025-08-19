@@ -4,16 +4,13 @@ import type { EditorPropsType } from "../EditorPropsType";
 
 import styles from "./TitleEditor.module.css";
 
-export const TitleEditor: FC<EditorPropsType> = ({
-  currentText,
-  handleUpdate,
-}) => {
+export const TitleEditor: FC<EditorPropsType> = ({ currentText, onUpdate }) => {
   const [newTitle, setNewTitle] = useState(currentText);
   const [isEditing, setIsEditing] = useState(false);
 
   const handleOnChange = () => {
     if (newTitle.trim()) {
-      handleUpdate(newTitle.trim());
+      onUpdate(newTitle.trim());
       setIsEditing(false);
     }
   };

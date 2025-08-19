@@ -4,7 +4,14 @@ import { Comment } from "../../Comment/Comment";
 import { CommentCreator } from "../../Comment/CommentCreator/CommentCreator";
 import { TitleEditor } from "../../../utils/TitleEditor/TitleEditor";
 import { DescriptionEditor } from "../../../utils/DescriptionEditor/DescriptionEditor";
-import { addComment, deleteCard, deleteComment, updateCard, updateComment } from "../../../app/reducers/boardSlice";
+import { useAppDispatch } from "../../../app/hooks/useAppDispatch";
+import {
+  addComment,
+  deleteCard,
+  deleteComment,
+  updateCard,
+  updateComment,
+} from "../../../app/reducers/boardSlice";
 import type { CardProps } from "../../../shared/api/types";
 
 import styles from "./SelectedCard.module.css";
@@ -18,8 +25,10 @@ export type SelectedCardPropsType = {
 export const SelectedCard: FC<SelectedCardPropsType> = ({
   card,
   columnTitle,
-  onClose
+  onClose,
 }) => {
+  const dispatch = useAppDispatch();
+
   useEffect(() => {
     const handleKeydown = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
@@ -30,13 +39,24 @@ export const SelectedCard: FC<SelectedCardPropsType> = ({
   }, [onClose]);
 
   const handleAddComment = (commentText: string) =>
-    addComment({ columnId: card.columnId, cardId: card.id, commentText });
+    dispatch(
+      addComment({ columnId: card.columnId, cardId: card.id, commentText }),
+    );
 
   const handleUpdateComment = (commentId: string, newCommentText: string) =>
-    updateComment({ columnId: card.columnId, cardId: card.id, commentId, newCommentText });
+    dispatch(
+      updateComment({
+        columnId: card.columnId,
+        cardId: card.id,
+        commentId,
+        newCommentText,
+      }),
+    );
 
   const handleDeleteComment = (commentId: string) =>
-    deleteComment({ columnId: card.columnId, cardId: card.id, commentId });
+    dispatch(
+      deleteComment({ columnId: card.columnId, cardId: card.id, commentId }),
+    );
 
   return (
     <div className={styles.overlay}>
@@ -47,7 +67,9 @@ export const SelectedCard: FC<SelectedCardPropsType> = ({
         <div className={styles.modal__header}>
           <TitleEditor
             currentText={card.title}
-            handleUpdate={() => updateCard(card)}
+            onUpdate={(newTitle: string) =>
+              dispatch(updateCard({ ...card, title: newTitle }))
+            }
           />
           <br />
           <p>Column: {columnTitle}</p>
@@ -58,7 +80,9 @@ export const SelectedCard: FC<SelectedCardPropsType> = ({
           <p>Description:</p>
           <DescriptionEditor
             currentText={card.description}
-            handleUpdate={() => updateCard(card)}
+            onUpdate={(newDescription: string) =>
+              dispatch(updateCard({ ...card, description: newDescription }))
+            }
           />
           <br />
           <h3>Comments: {card.comments.length}</h3>
@@ -86,7 +110,12 @@ export const SelectedCard: FC<SelectedCardPropsType> = ({
           </button>
           <button
             className={styles.modal__delete_btn}
-            onClick={() => deleteCard({ columnId: card.columnId, deletedCardId: card.id })}
+            onClick={() => {
+              dispatch(
+                deleteCard({ columnId: card.columnId, deletedCardId: card.id }),
+              );
+              onClose();
+            }}
           >
             Delete card
           </button>
