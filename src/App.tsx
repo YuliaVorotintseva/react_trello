@@ -18,15 +18,12 @@ const App = () => {
     setIsAuth(false);
   };
 
-  return (
-    (isAuth && <SignInModal saveUser={handleSaveUser} />) ||
-    (!isAuth && (
-      <>
-        <Header user={user} />
-        <Board board={board} user={user} onBoardChange={setBoard} />
-      </>
-    ))
-  );
+  return (isAuth ? <SignInModal saveUser={handleSaveUser} /> : (
+    <>
+      <Header user={user} />
+      <Board board={board} user={user} onBoardChange={setBoard} />
+    </>
+  ))
 };
 
 export default App;
