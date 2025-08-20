@@ -1,4 +1,4 @@
-import { useAppSelector } from "../../app/hooks/useAppSelector";
+import { useAppSelector } from "../../store/hooks/useAppSelector";
 
 import styles from "./Header.module.css";
 

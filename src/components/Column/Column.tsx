@@ -3,9 +3,9 @@ import type { FC } from "react";
 import { Card } from "../Card/Card";
 import { TitleEditor } from "../../utils/TitleEditor/TitleEditor";
 import type { ColumnProps } from "../../shared/api/types";
-import { addCard, updateColumnTitle } from "../../app/reducers/boardSlice";
-import { useAppSelector } from "../../app/hooks/useAppSelector";
-import { useAppDispatch } from "../../app/hooks/useAppDispatch";
+import { addCard, updateColumnTitle } from "../../store/ducks/board/actions";
+import { useAppSelector } from "../../store/store";
+import { useAppDispatch } from "../../store/store";
 
 import styles from "./Column.module.css";
 

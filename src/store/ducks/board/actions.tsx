@@ -5,7 +5,7 @@ import type {
   CardProps,
   SerializableComment,
   UserProps,
-} from "../../shared/api/types";
+} from "../../../shared/api/types";
 
 const initialState: BoardProps = {
   columns: [

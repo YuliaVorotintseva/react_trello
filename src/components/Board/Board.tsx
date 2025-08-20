@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import type { CardProps, ColumnProps } from "../../shared/api/types";
-import { useAppSelector } from "../../app/hooks/useAppSelector";
+import { useAppSelector } from "../../store/hooks/useAppSelector";
 import { SelectedCard } from "../Card/SelectedCard/SelectedCard";
 import { Column } from "../Column/Column";
 

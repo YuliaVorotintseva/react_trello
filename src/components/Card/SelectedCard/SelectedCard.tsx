@@ -4,14 +4,14 @@ import { Comment } from "../../Comment/Comment";
 import { CommentCreator } from "../../Comment/CommentCreator/CommentCreator";
 import { TitleEditor } from "../../../utils/TitleEditor/TitleEditor";
 import { DescriptionEditor } from "../../../utils/DescriptionEditor/DescriptionEditor";
-import { useAppDispatch } from "../../../app/hooks/useAppDispatch";
+import { useAppDispatch } from "../../../store/store";
 import {
   addComment,
   deleteCard,
   deleteComment,
   updateCard,
   updateComment,
-} from "../../../app/reducers/boardSlice";
+} from "../../../store/ducks/board/actions";
 import type { CardProps } from "../../../shared/api/types";
 
 import styles from "./SelectedCard.module.css";

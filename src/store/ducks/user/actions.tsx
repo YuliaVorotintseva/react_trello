@@ -1,6 +1,6 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
-import type { UserProps } from "../../shared/api/types";
+import type { UserProps } from "../../../shared/api/types";
 
 interface UserState {
   currentUser: UserProps | null;

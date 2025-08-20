@@ -1,7 +1,7 @@
 import { useForm } from "react-hook-form";
 
-import { useAppDispatch } from "../../app/hooks/useAppDispatch";
-import { setUser } from "../../app/reducers/userSlice";
+import { useAppDispatch } from "../../store/store";
+import { setUser } from "../../store/ducks/user/actions";
 
 import styles from "./SignInModal.module.css";
 

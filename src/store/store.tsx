@@ -1,5 +1,10 @@
 import { configureStore } from "@reduxjs/toolkit";
 import {
+  useDispatch,
+  useSelector,
+  type TypedUseSelectorHook,
+} from "react-redux";
+import {
   persistReducer,
   persistStore,
   FLUSH,
@@ -11,8 +16,8 @@ import {
 } from "redux-persist";
 import storage from "redux-persist/lib/storage";
 
-import userReducer from "./reducers/userSlice";
-import boardReducer from "./reducers/boardSlice";
+import userReducer from "./ducks/user/index";
+import boardReducer from "./ducks/board/index";
 
 const userPersistConfig = {
   key: "user",
@@ -40,3 +45,6 @@ export const store = configureStore({
 export const persistor = persistStore(store);
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;
+
+export const useAppDispatch = () => useDispatch<AppDispatch>();
+export const useAppSelector: TypedUseSelectorHook<RootState> = useSelector;
