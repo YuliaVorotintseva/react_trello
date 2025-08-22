@@ -16,6 +16,8 @@
   border-radius: 5px;
   padding: 10px;
   box-sizing: border-box;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
 }
 
 .modal__footer {

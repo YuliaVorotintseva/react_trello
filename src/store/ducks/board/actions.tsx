@@ -91,10 +91,10 @@ const boardSlice = createSlice({
       action: PayloadAction<{
         columnId: string;
         cardId: string;
-        commentText: string;
+        newComment: IComment;
       }>,
     ) {
-      const { columnId, cardId, commentText } = action.payload;
+      const { columnId, cardId, newComment } = action.payload;
       const currentColumn = state.columns.find(
         (column) => column.id === columnId,
       );
@@ -106,13 +106,6 @@ const boardSlice = createSlice({
       const currentCard = currentColumn.cards.find(
         (card) => card.id === cardId,
       );
-
-      const newComment: IComment = {
-        id: crypto.randomUUID(),
-        text: commentText,
-        author: currentCard?.author || "Any user",
-        createdData: new Date(Date.now()).toString(),
-      };
 
       if (currentCard) {
         currentCard.comments.push(newComment);

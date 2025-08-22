@@ -1,17 +1,16 @@
 import { useState, type FC } from "react";
-import { Controller, useForm } from "react-hook-form";
+import type { ControllerRenderProps } from "react-hook-form";
+
+import type { SelectedCardFormValues } from "../Card/SelectedCard/SelectedCard";
 
 import styles from "./Comment.module.css";
-
-type EditCommentFormData = {
-  newCommentText: string;
-};
 
 export interface CommentProps {
   id: string;
   text: string;
   author: string;
-  createdData: string;
+  createdAt: string;
+  field: ControllerRenderProps<SelectedCardFormValues>;
   onUpdate: (commentId: string, newCommentText: string) => void;
   onDelete: (commentId: string) => void;
 }
@@ -20,68 +19,64 @@ export const Comment: FC<CommentProps> = ({
   id,
   text,
   author,
-  createdData,
+  createdAt,
+  field,
   onUpdate,
   onDelete,
 }) => {
-  const {
-    control,
-    handleSubmit,
-    formState: { isSubmitting },
-  } = useForm<EditCommentFormData>({ defaultValues: { newCommentText: text } });
   const [isEditing, setIsEditing] = useState(false);
-
-  const handleUpdateCurrentText = (data: EditCommentFormData) => {
-    if (data.newCommentText.trim()) {
-      onUpdate(id, data.newCommentText.trim());
-      setIsEditing(false);
-    }
+  const inputField = {
+    ...field,
+    value: field.value as string,
   };
 
   return (
     <div className={styles.comment}>
       {isEditing ? (
-        <form onSubmit={handleSubmit(handleUpdateCurrentText)}>
-          <Controller
-            name="newCommentText"
-            control={control}
-            rules={{
-              required: "Comment text is required",
-              validate: (value) =>
-                value.trim().length > 0 || "Comment cannot be empty",
+        <>
+          <textarea
+            {...inputField}
+            className={styles.comment__textarea}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" && event.ctrlKey) {
+                event.preventDefault();
+                onUpdate(id, field.value.toString());
+                setIsEditing(false);
+              } else if (event.key === "Escape") {
+                setIsEditing(false);
+              }
             }}
-            render={({ field }) => (
-              <textarea
-                {...field}
-                className={styles.comment__textarea}
-                autoFocus
-              />
-            )}
+            autoFocus
           />
           <button
+            type="button"
             className={styles.comment__btn_save}
-            type="submit"
-            disabled={isSubmitting}
+            onClick={() => {
+              onUpdate(id, field.value.toString());
+              setIsEditing(false);
+            }}
           >
-            {isSubmitting ? "Saving..." : "Save changes"}
+            Save
           </button>
-        </form>
+        </>
       ) : (
         <>
           <hr />
           <br />
           <p>{text}</p>
           <p>Author: {author}</p>
-          <p>Created at: {createdData}</p>
+          <p>Created at: {new Date(parseInt(createdAt)).toLocaleString()}</p>
           <br />
           <div className={styles.comment__footer}>
             <button
+              type="button"
               className={styles.comment__btn_edit}
               onClick={() => setIsEditing(true)}
             >
               Edit
             </button>
             <button
+              type="button"
               className={styles.comment__btn_delete}
               onClick={() => onDelete(id)}
             >

@@ -1,4 +1,10 @@
 import { useEffect, type FC } from "react";
+import {
+  Controller,
+  FormProvider,
+  useFieldArray,
+  useForm,
+} from "react-hook-form";
 
 import { Comment } from "../../Comment/Comment";
 import { CommentCreator } from "../../Comment/CommentCreator/CommentCreator";
@@ -12,9 +18,15 @@ import {
   updateCard,
   updateComment,
 } from "../../../store/ducks/board/actions";
-import type { ICard } from "../../../shared/api/types";
+import type { ICard, IComment } from "../../../shared/api/types";
 
 import styles from "./SelectedCard.module.css";
+
+export interface SelectedCardFormValues {
+  title: string;
+  description: string;
+  comments: IComment[];
+}
 
 export type SelectedCardProps = {
   card: ICard;
@@ -29,97 +41,224 @@ export const SelectedCard: FC<SelectedCardProps> = ({
 }) => {
   const dispatch = useAppDispatch();
 
+  const methods = useForm<SelectedCardFormValues>({
+    defaultValues: {
+      title: card.title,
+      description: card.description,
+      comments: card.comments.map((comment) => ({ ...comment })),
+    }
+  });
+
+  const { control, handleSubmit, reset, setValue, getValues } = methods;
+
+  const { fields, remove } = useFieldArray({
+    control,
+    name: "comments",
+  });
+
   useEffect(() => {
-    const handleKeydown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-    };
+    const values = getValues();
+    if (
+      values.title !== card.title ||
+      values.description !== card.description ||
+      values.comments.length !== card.comments.length
+    ) {
+      reset({
+        title: card.title,
+        description: card.description,
+        comments: card.comments.map((comment) => ({ ...comment })),
+      });
+    }
+  }, [card, reset, getValues]);
 
-    window.addEventListener("keydown", handleKeydown);
-    return () => window.removeEventListener("keydown", handleKeydown);
-  }, [onClose]);
-
-  const handleAddComment = (commentText: string) =>
+  const onSubmit = (data: SelectedCardFormValues) => {
     dispatch(
-      addComment({ columnId: card.columnId, cardId: card.id, commentText }),
+      updateCard({
+        ...card,
+        title: data.title.trim(),
+        description: data.description.trim(),
+      }),
     );
 
-  const handleUpdateComment = (commentId: string, newCommentText: string) =>
+    data.comments.forEach((updatedComment) => {
+      const oldComment = card.comments.find(
+        (comment) => comment.id === updatedComment.id,
+      );
+      if (oldComment && oldComment.text !== updatedComment.text) {
+        dispatch(
+          updateComment({
+            columnId: card.columnId,
+            cardId: card.id,
+            commentId: updatedComment.id,
+            newCommentText: updatedComment.text.trim(),
+          }),
+        );
+      }
+    });
+
+    onClose();
+  };
+
+  const handleAddComment = (commentText: string) => {
+    if (!commentText.trim()) {
+      return;
+    }
+
+    const newComment = {
+      id: crypto.randomUUID(),
+      text: commentText.trim(),
+      author: card.author || "Anonymous",
+      createdAt: Date.now().toString(),
+    };
+
+    setValue("comments", [...getValues("comments"), newComment]);
+
+    dispatch(
+      addComment({
+        columnId: card.columnId,
+        cardId: card.id,
+        newComment,
+      }),
+    );
+  };
+
+  const handleUpdateComment = (commentId: string, newCommentText: string) => {
+    const index = getValues("comments").findIndex(
+      (comment) => comment.id === commentId,
+    );
+    if (index === -1) {
+      return;
+    }
+
+    setValue(`comments.${index}.text`, newCommentText);
+
     dispatch(
       updateComment({
         columnId: card.columnId,
         cardId: card.id,
         commentId,
-        newCommentText,
+        newCommentText: newCommentText.trim(),
       }),
     );
+  };
 
-  const handleDeleteComment = (commentId: string) =>
+  const handleDeleteComment = (commentId: string) => {
+    const index = fields.findIndex((comment) => comment.id === commentId);
+
+    if (index === -1) {
+      console.log("Comment not found");
+      return;
+    }
+
+    remove(index);
+
     dispatch(
-      deleteComment({ columnId: card.columnId, cardId: card.id, commentId }),
+      deleteComment({
+        columnId: card.columnId,
+        cardId: card.id,
+        commentId,
+      }),
     );
+  };
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onClose();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [onClose]);
 
   return (
     <div className={styles.overlay}>
       <div className={styles.modal__selected_card}>
         <button className={styles.modal__close_btn} onClick={onClose}>
-          x
+          ×
         </button>
-        <div className={styles.modal__header}>
-          <TitleEditor
-            currentText={card.title}
-            onUpdate={(newTitle: string) =>
-              dispatch(updateCard({ ...card, title: newTitle }))
-            }
-          />
-          <br />
-          <p>Column: {columnTitle}</p>
-        </div>
-        <div className={styles.modal__body}>
-          <p>Author: {card.author}</p>
-          <br />
-          <p>Description:</p>
-          <DescriptionEditor
-            currentText={card.description}
-            onUpdate={(newDescription: string) =>
-              dispatch(updateCard({ ...card, description: newDescription }))
-            }
-          />
-          <br />
-          <h3>Comments: {card.comments.length}</h3>
-          <br />
-          <div className={styles.modal__body_comments}>
-            {card.comments.map((comment) => (
-              <Comment
-                key={comment.id}
-                id={comment.id}
-                text={comment.text}
-                author={comment.author}
-                createdData={comment.createdData}
-                onUpdate={handleUpdateComment}
-                onDelete={handleDeleteComment}
+
+        <FormProvider {...methods}>
+          <form onSubmit={handleSubmit(onSubmit)}>
+            <div className={styles.modal__header}>
+              <Controller
+                name="title"
+                control={control}
+                rules={{
+                  required: "Title is required",
+                  validate: (value) =>
+                    value.trim().length > 0 || "Title cannot be empty",
+                }}
+                render={({ field }) => <TitleEditor field={field} />}
               />
-            ))}
-          </div>
-          <br />
-          <CommentCreator handleAddComment={handleAddComment} />
-        </div>
-        <br />
-        <div className={styles.modal__footer}>
-          <button className={styles.modal__save_btn} onClick={onClose}>
-            Save
-          </button>
-          <button
-            className={styles.modal__delete_btn}
-            onClick={() => {
-              dispatch(
-                deleteCard({ columnId: card.columnId, deletedCardId: card.id }),
-              );
-              onClose();
-            }}
-          >
-            Delete card
-          </button>
-        </div>
+              <br />
+              <p>Column: {columnTitle}</p>
+            </div>
+
+            <div className={styles.modal__body}>
+              <p>Author: {card.author || "Unknown author"}</p>
+              <br />
+              <p>Description:</p>
+              <Controller
+                name="description"
+                control={control}
+                render={({ field }) => <DescriptionEditor field={field} />}
+              />
+              <br />
+              <h3>Comments: {fields.length}</h3>
+              <br />
+              <div className={styles.modal__body_comments}>
+                {fields.map((comment, index) => (
+                  <Controller
+                    key={comment.id}
+                    name={`comments.${index}.text`}
+                    control={control}
+                    rules={{
+                      validate: (value) =>
+                        value.trim().length > 0 || "Comment cannot be empty",
+                    }}
+                    render={({ field }) => (
+                      <Comment
+                        id={comment.id}
+                        text={field.value}
+                        author={comment.author}
+                        createdAt={comment.createdAt}
+                        field={field}
+                        onUpdate={handleUpdateComment}
+                        onDelete={handleDeleteComment}
+                      />
+                    )}
+                  />
+                ))}
+              </div>
+              <br />
+              <CommentCreator handleAddComment={handleAddComment} />
+            </div>
+
+            <br />
+            <div className={styles.modal__footer}>
+              <button type="submit" className={styles.modal__save_btn}>
+                Save
+              </button>
+              <button
+                type="button"
+                className={styles.modal__delete_btn}
+                onClick={() => {
+                  dispatch(
+                    deleteCard({
+                      columnId: card.columnId,
+                      deletedCardId: card.id,
+                    }),
+                  );
+                  onClose();
+                }}
+              >
+                Delete card
+              </button>
+            </div>
+          </form>
+        </FormProvider>
       </div>
     </div>
   );

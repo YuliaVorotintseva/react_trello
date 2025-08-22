@@ -30,31 +30,30 @@ export const CommentCreator: FC<CommentCreatorProps> = ({
 
   return (
     <div className={styles.creator}>
-      <form onSubmit={handleSubmit(handleCreateNewComment)}>
-        <Controller
-          name="commentText"
-          control={control}
-          rules={{
-            required: "Comment is required",
-            validate: (value) =>
-              value.trim().length > 0 || "Comment cannot be empty",
-          }}
-          render={({ field }) => (
-            <textarea
-              {...field}
-              className={styles.comment__creator_textarea}
-              placeholder="Write your comment here"
-            />
-          )}
-        />
-        <button
-          className={styles.creator__save_btn}
-          type="submit"
-          disabled={isSubmitting}
-        >
-          {isSubmitting ? "Saving..." : "Save comment"}
-        </button>
-      </form>
+      <Controller
+        name="commentText"
+        control={control}
+        rules={{
+          required: "Comment is required",
+          validate: (value) =>
+            value.trim().length > 0 || "Comment cannot be empty",
+        }}
+        render={({ field }) => (
+          <textarea
+            {...field}
+            className={styles.comment__creator_textarea}
+            placeholder="Write your comment here"
+          />
+        )}
+      />
+      <button
+        className={styles.creator__save_btn}
+        type="button"
+        onClick={handleSubmit(handleCreateNewComment)}
+        disabled={isSubmitting}
+      >
+        {isSubmitting ? "Saving..." : "Save comment"}
+      </button>
     </div>
   );
 };

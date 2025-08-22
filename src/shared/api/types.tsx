@@ -10,7 +10,7 @@ export interface IComment {
   id: string;
   text: string;
   author: string;
-  createdData: string;
+  createdAt: string;
 }
 
 export interface ICard {

@@ -1,54 +1,43 @@
 import { useState, type FC } from "react";
-import { Controller, useForm } from "react-hook-form";
 
 import type { EditorType } from "../EditorType";
 
 import styles from "./DescriptionEditor.module.css";
 
-type DescriptionFormData = {
-  newDescription: string;
-};
-
-export const DescriptionEditor: FC<EditorType> = ({
-  currentText,
-  onUpdate,
-}) => {
-  const { control, handleSubmit, reset } = useForm<DescriptionFormData>({
-    defaultValues: { newDescription: currentText },
-  });
-  const [isEditing, setIsEditing] = useState(true);
-
-  const handleOnChange = (data: DescriptionFormData) => {
-    onUpdate(data.newDescription);
-    setIsEditing(false);
-  };
+export const DescriptionEditor: FC<EditorType> = ({ field }) => {
+  const [isEditing, setIsEditing] = useState(false);
 
   return isEditing ? (
-    <form onSubmit={handleSubmit(handleOnChange)}>
-      <Controller
-        name="newDescription"
-        control={control}
-        render={({ field }) => (
-          <textarea
-            {...field}
-            className={styles.description__editor_textarea}
-            placeholder="Write more details here"
-          />
-        )}
+    <>
+      <textarea
+        {...field}
+        className={styles.description__editor_textarea}
+        placeholder="Write more details here"
+        onKeyDown={(event) => {
+          if (
+            (event.key === "Enter" && event.ctrlKey) ||
+            event.key === "Escape"
+          ) {
+            setIsEditing(false);
+          }
+        }}
+        onBlur={() => setIsEditing(false)}
+        autoFocus
       />
-      <button type="submit" className={styles.editor__save_btn}>
-        Save changes
+      <button
+        type="button"
+        className={styles.editor__save_btn}
+        onClick={() => setIsEditing(false)}
+      >
+        Save
       </button>
-    </form>
+    </>
   ) : (
     <p
       className={styles.description__editor_p}
-      onClick={() => {
-        setIsEditing(true);
-        reset({ newDescription: currentText });
-      }}
+      onClick={() => setIsEditing(true)}
     >
-      {currentText || "Some details"}
+      {field.value || "Some details"}
     </p>
   );
 };
