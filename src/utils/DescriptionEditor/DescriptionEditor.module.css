@@ -9,3 +9,14 @@
 .description__editor_p {
   cursor: pointer;
 }
+
+.editor__save_btn {
+  color: gray;
+  border: none;
+  background-color: inherit;
+  font-size: var(--font-size-xl);
+}
+
+.editor__save_btn:hover {
+  color: black;
+}

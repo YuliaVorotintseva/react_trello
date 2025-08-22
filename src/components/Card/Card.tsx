@@ -1,15 +1,15 @@
 import type { FC } from "react";
 
-import type { CardProps } from "../../shared/api/types";
+import type { ICard } from "../../shared/api/types";
 
 import styles from "./Card.module.css";
 
-export type CardPropsType = {
-  card: CardProps;
-  onClick: (card: CardProps) => void;
+export type CardType = {
+  card: ICard;
+  onClick: (card: ICard) => void;
 };
 
-export const Card: FC<CardPropsType> = ({ card, onClick }) => (
+export const Card: FC<CardType> = ({ card, onClick }) => (
   <div className={styles.card} onClick={() => onClick(card)}>
     <p className={styles.card__title}>{card.title}</p>
     <br />

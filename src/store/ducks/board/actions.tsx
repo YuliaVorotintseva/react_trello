@@ -1,13 +1,8 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
-import type {
-  BoardProps,
-  CardProps,
-  SerializableComment,
-  UserProps,
-} from "../../../shared/api/types";
+import type { IBoard, ICard, IComment, IUser } from "../../../shared/api/types";
 
-const initialState: BoardProps = {
+const initialState: IBoard = {
   columns: [
     { id: crypto.randomUUID(), title: "TODO", cards: [] },
     { id: crypto.randomUUID(), title: "In Progress", cards: [] },
@@ -29,20 +24,22 @@ const boardSlice = createSlice({
         (column) => column.id === columnId,
       );
 
-      if (currentColumn) {
-        currentColumn.title = newTitle;
+      if (!currentColumn) {
+        return;
       }
+
+      currentColumn.title = newTitle;
     },
     addCard(
       state,
-      action: PayloadAction<{ columnId: string; user: UserProps | null }>,
+      action: PayloadAction<{ columnId: string; user: IUser | null }>,
     ) {
       const { columnId, user } = action.payload;
       const currentColumn = state.columns.find(
         (column) => column.id === columnId,
       );
 
-      const newCard: CardProps = {
+      const newCard: ICard = {
         id: crypto.randomUUID(),
         columnId,
         title: "New card",
@@ -51,22 +48,26 @@ const boardSlice = createSlice({
         comments: [],
       };
 
-      if (currentColumn) {
-        currentColumn.cards.push(newCard);
+      if (!currentColumn) {
+        return;
       }
+
+      currentColumn.cards.push(newCard);
     },
-    updateCard(state, action: PayloadAction<CardProps>) {
+    updateCard(state, action: PayloadAction<ICard>) {
       const updatedCard = action.payload;
       const currentColumn = state.columns.find(
         (column) => column.id === updatedCard.columnId,
       );
 
-      if (currentColumn) {
-        const index = currentColumn.cards.findIndex(
-          (card) => card.id === updatedCard.id,
-        );
-        currentColumn.cards[index] = updatedCard;
+      if (!currentColumn) {
+        return;
       }
+
+      const index = currentColumn.cards.findIndex(
+        (card) => card.id === updatedCard.id,
+      );
+      currentColumn.cards[index] = updatedCard;
     },
     deleteCard(
       state,
@@ -77,11 +78,13 @@ const boardSlice = createSlice({
         (column) => column.id === columnId,
       );
 
-      if (currentColumn) {
-        currentColumn.cards = currentColumn.cards.filter(
-          (card) => card.id !== deletedCardId,
-        );
+      if (!currentColumn) {
+        return;
       }
+
+      currentColumn.cards = currentColumn.cards.filter(
+        (card) => card.id !== deletedCardId,
+      );
     },
     addComment(
       state,
@@ -96,21 +99,23 @@ const boardSlice = createSlice({
         (column) => column.id === columnId,
       );
 
-      if (currentColumn) {
-        const currentCard = currentColumn.cards.find(
-          (card) => card.id === cardId,
-        );
+      if (!currentColumn) {
+        return;
+      }
 
-        const newComment: SerializableComment = {
-          id: crypto.randomUUID(),
-          text: commentText,
-          author: currentCard?.author || "Any user",
-          createdData: new Date(Date.now()).toString(),
-        };
+      const currentCard = currentColumn.cards.find(
+        (card) => card.id === cardId,
+      );
 
-        if (currentCard) {
-          currentCard.comments.push(newComment);
-        }
+      const newComment: IComment = {
+        id: crypto.randomUUID(),
+        text: commentText,
+        author: currentCard?.author || "Any user",
+        createdData: new Date(Date.now()).toString(),
+      };
+
+      if (currentCard) {
+        currentCard.comments.push(newComment);
       }
     },
     updateComment(
@@ -127,18 +132,20 @@ const boardSlice = createSlice({
         (column) => column.id === columnId,
       );
 
-      if (currentColumn) {
-        const currentCard = currentColumn.cards.find(
-          (card) => card.id === cardId,
-        );
+      if (!currentColumn) {
+        return;
+      }
 
-        const currentComment = currentCard?.comments.find(
-          (comment) => comment.id === commentId,
-        );
+      const currentCard = currentColumn.cards.find(
+        (card) => card.id === cardId,
+      );
 
-        if (currentComment) {
-          currentComment.text = newCommentText;
-        }
+      const currentComment = currentCard?.comments.find(
+        (comment) => comment.id === commentId,
+      );
+
+      if (currentComment) {
+        currentComment.text = newCommentText;
       }
     },
     deleteComment(
@@ -154,16 +161,18 @@ const boardSlice = createSlice({
         (column) => column.id === columnId,
       );
 
-      if (currentColumn) {
-        const currentCard = currentColumn.cards.find(
-          (card) => card.id === cardId,
-        );
+      if (!currentColumn) {
+        return;
+      }
 
-        if (currentCard) {
-          currentCard.comments = currentCard.comments.filter(
-            (comment) => comment.id !== commentId,
-          );
-        }
+      const currentCard = currentColumn.cards.find(
+        (card) => card.id === cardId,
+      );
+
+      if (currentCard) {
+        currentCard.comments = currentCard.comments.filter(
+          (comment) => comment.id !== commentId,
+        );
       }
     },
   },

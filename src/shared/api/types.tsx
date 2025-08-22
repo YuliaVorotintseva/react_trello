@@ -1,46 +1,33 @@
-export interface UserProps {
+import type { ColumnProps } from "../../components/Column/Column";
+import type { CommentProps } from "../../components/Comment/Comment";
+
+export interface IUser {
   id: string;
   name: string;
 }
 
-export interface CommentProps {
-  id: string;
-  text: string;
-  author: string;
-  createdData: string;
-  onUpdate: (commentId: string, newCommentText: string) => void;
-  onDelete: (commentId: string) => void;
-}
-
-export interface SerializableComment {
+export interface IComment {
   id: string;
   text: string;
   author: string;
   createdData: string;
 }
 
-export interface CardProps {
+export interface ICard {
   id: string;
   columnId: string;
   title: string;
   description: string;
   author: string | undefined;
-  comments: Array<CommentProps | SerializableComment>;
+  comments: Array<CommentProps | IComment>;
 }
 
-export interface ColumnProps {
+export interface IColumn {
   id: string;
   title: string;
-  cards: CardProps[];
-  onSelectCard: (card: CardProps) => void;
+  cards: ICard[];
 }
 
-export interface SerializableColumn {
-  id: string;
-  title: string;
-  cards: CardProps[];
-}
-
-export interface BoardProps {
-  columns: Array<ColumnProps | SerializableColumn>;
+export interface IBoard {
+  columns: Array<ColumnProps | IColumn>;
 }

@@ -1,4 +1,4 @@
-import { configureStore } from "@reduxjs/toolkit";
+import { combineReducers, configureStore } from "@reduxjs/toolkit";
 import {
   useDispatch,
   useSelector,
@@ -19,21 +19,18 @@ import storage from "redux-persist/lib/storage";
 import userReducer from "./ducks/user/index";
 import boardReducer from "./ducks/board/index";
 
-const userPersistConfig = {
-  key: "user",
-  storage,
-};
+const rootReducer = combineReducers({
+  user: userReducer,
+  board: boardReducer,
+});
 
-const boardPersistConfig = {
-  key: "board",
+const persistConfig = {
+  key: "root",
   storage,
 };
 
 export const store = configureStore({
-  reducer: {
-    user: persistReducer(userPersistConfig, userReducer),
-    board: persistReducer(boardPersistConfig, boardReducer),
-  },
+  reducer: persistReducer(persistConfig, rootReducer),
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
       serializableCheck: {

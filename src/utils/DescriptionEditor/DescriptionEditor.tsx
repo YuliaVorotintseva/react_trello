@@ -1,7 +1,7 @@
 import { useState, type FC } from "react";
 import { Controller, useForm } from "react-hook-form";
 
-import type { EditorPropsType } from "../EditorPropsType";
+import type { EditorType } from "../EditorType";
 
 import styles from "./DescriptionEditor.module.css";
 
@@ -9,7 +9,7 @@ type DescriptionFormData = {
   newDescription: string;
 };
 
-export const DescriptionEditor: FC<EditorPropsType> = ({
+export const DescriptionEditor: FC<EditorType> = ({
   currentText,
   onUpdate,
 }) => {
@@ -33,13 +33,12 @@ export const DescriptionEditor: FC<EditorPropsType> = ({
             {...field}
             className={styles.description__editor_textarea}
             placeholder="Write more details here"
-            onBlur={handleSubmit(handleOnChange)}
-            onKeyDown={(event) =>
-              event.key === "Enter" && handleSubmit(handleOnChange)()
-            }
           />
         )}
       />
+      <button type="submit" className={styles.editor__save_btn}>
+        Save changes
+      </button>
     </form>
   ) : (
     <p

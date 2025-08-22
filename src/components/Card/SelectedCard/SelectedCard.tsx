@@ -12,17 +12,17 @@ import {
   updateCard,
   updateComment,
 } from "../../../store/ducks/board/actions";
-import type { CardProps } from "../../../shared/api/types";
+import type { ICard } from "../../../shared/api/types";
 
 import styles from "./SelectedCard.module.css";
 
-export type SelectedCardPropsType = {
-  card: CardProps;
+export type SelectedCardProps = {
+  card: ICard;
   columnTitle: string;
   onClose: () => void;
 };
 
-export const SelectedCard: FC<SelectedCardPropsType> = ({
+export const SelectedCard: FC<SelectedCardProps> = ({
   card,
   columnTitle,
   onClose,

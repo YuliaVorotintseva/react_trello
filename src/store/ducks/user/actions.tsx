@@ -1,9 +1,9 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
-import type { UserProps } from "../../../shared/api/types";
+import type { IUser } from "../../../shared/api/types";
 
 interface UserState {
-  currentUser: UserProps | null;
+  currentUser: IUser | null;
 }
 
 const initialState: UserState = {
@@ -14,7 +14,7 @@ const userSlice = createSlice({
   name: "user",
   initialState,
   reducers: {
-    setUser(state, action: PayloadAction<UserProps>) {
+    setUser(state, action: PayloadAction<IUser>) {
       state.currentUser = action.payload;
     },
     deleteUser(state) {

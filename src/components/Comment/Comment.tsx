@@ -1,13 +1,20 @@
 import { useState, type FC } from "react";
 import { Controller, useForm } from "react-hook-form";
 
-import type { CommentProps } from "../../shared/api/types";
-
 import styles from "./Comment.module.css";
 
 type EditCommentFormData = {
   newCommentText: string;
 };
+
+export interface CommentProps {
+  id: string;
+  text: string;
+  author: string;
+  createdData: string;
+  onUpdate: (commentId: string, newCommentText: string) => void;
+  onDelete: (commentId: string) => void;
+}
 
 export const Comment: FC<CommentProps> = ({
   id,

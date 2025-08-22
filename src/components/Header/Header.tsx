@@ -1,4 +1,4 @@
-import { useAppSelector } from "../../store/hooks/useAppSelector";
+import { useAppSelector } from "../../store/store";
 
 import styles from "./Header.module.css";
 
@@ -8,7 +8,7 @@ export const Header = () => {
   return (
     <div className={styles.header}>
       <h1>Project management</h1>
-      <h2>{user?.name}</h2>
+      {user?.name && <h2>{user.name}</h2>}
     </div>
   );
 };

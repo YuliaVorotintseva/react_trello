@@ -1,7 +1,7 @@
 import { useState, type FC } from "react";
 import { Controller, useForm } from "react-hook-form";
 
-import type { EditorPropsType } from "../EditorPropsType";
+import type { EditorType } from "../EditorType";
 
 import styles from "./TitleEditor.module.css";
 
@@ -9,7 +9,7 @@ type TitleFormData = {
   newTitle: string;
 };
 
-export const TitleEditor: FC<EditorPropsType> = ({ currentText, onUpdate }) => {
+export const TitleEditor: FC<EditorType> = ({ currentText, onUpdate }) => {
   const { control, handleSubmit, reset } = useForm<TitleFormData>({
     defaultValues: { newTitle: currentText },
   });
@@ -38,14 +38,13 @@ export const TitleEditor: FC<EditorPropsType> = ({ currentText, onUpdate }) => {
             className={styles.title__editor_input}
             type="text"
             placeholder="Write new title here"
-            onBlur={handleSubmit(handleOnChange)}
-            onKeyDown={(event) =>
-              event.key === "Enter" && handleSubmit(handleOnChange)
-            }
             autoFocus
           />
         )}
       />
+      <button type="submit" className={styles.editor__save_btn}>
+        Save changes
+      </button>
     </form>
   ) : (
     <h3

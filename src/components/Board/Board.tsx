@@ -1,15 +1,16 @@
 import { useState } from "react";
+import { createPortal } from "react-dom";
 
-import type { CardProps, ColumnProps } from "../../shared/api/types";
-import { useAppSelector } from "../../store/hooks/useAppSelector";
+import { useAppSelector } from "../../store/store";
 import { SelectedCard } from "../Card/SelectedCard/SelectedCard";
-import { Column } from "../Column/Column";
+import { Column, type ColumnProps } from "../Column/Column";
+import type { ICard } from "../../shared/api/types";
 
 import styles from "./Board.module.css";
 
 export const Board = () => {
   const board = useAppSelector((state) => state.board);
-  const [selectedCard, setSelectedCard] = useState<CardProps | null>(null);
+  const [selectedCard, setSelectedCard] = useState<ICard | null>(null);
 
   return (
     <div className={styles.board}>
@@ -24,17 +25,19 @@ export const Board = () => {
           />
         ))}
 
-        {selectedCard && (
-          <SelectedCard
-            card={selectedCard}
-            columnTitle={
-              board.columns.find(
-                (column: ColumnProps) => column.id === selectedCard.columnId,
-              )?.title || ""
-            }
-            onClose={() => setSelectedCard(null)}
-          />
-        )}
+        {selectedCard &&
+          createPortal(
+            <SelectedCard
+              card={selectedCard}
+              columnTitle={
+                board.columns.find(
+                  (column: ColumnProps) => column.id === selectedCard.columnId,
+                )?.title || ""
+              }
+              onClose={() => setSelectedCard(null)}
+            />,
+            document.body,
+          )}
       </div>
     </div>
   );

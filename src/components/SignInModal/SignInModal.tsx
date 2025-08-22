@@ -1,4 +1,4 @@
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 
 import { useAppDispatch } from "../../store/store";
 import { setUser } from "../../store/ducks/user/actions";
@@ -12,7 +12,7 @@ export type UserSignInFormData = {
 export const SignInModal = () => {
   const dispatch = useAppDispatch();
   const {
-    register,
+    control,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<UserSignInFormData>();
@@ -32,20 +32,31 @@ export const SignInModal = () => {
         <h2>Welcome to Trello</h2>
         <p>Write your name to continue</p>
         <form className={styles.modal__form} onSubmit={handleSubmit(onSubmit)}>
-          <input
-            {...register("name", {
+          <Controller
+            name="name"
+            control={control}
+            rules={{
               required: "Name is required",
               validate: (value) =>
                 value.trim().length > 0 ||
                 "Name cannot be empty or just spaces",
-            })}
-            type="text"
-            placeholder="Write your name"
-            autoFocus
+            }}
+            render={({ field }) => (
+              <>
+                <input
+                  {...field}
+                  type="text"
+                  placeholder="Write your name"
+                  autoFocus
+                />
+                {errors.name && (
+                  <p className={styles.form__error_msg}>
+                    {errors.name.message}
+                  </p>
+                )}
+              </>
+            )}
           />
-          {errors.name && (
-            <p className={styles.form__error_msg}>{errors.name.message}</p>
-          )}
           <button type="submit" disabled={isSubmitting}>
             {isSubmitting ? "Loading..." : "Continue"}
           </button>

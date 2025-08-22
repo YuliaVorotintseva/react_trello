@@ -3,7 +3,7 @@ import { Controller, useForm } from "react-hook-form";
 
 import styles from "./CommentCreator.module.css";
 
-export type CommentCreatorPropsType = {
+export type CommentCreatorProps = {
   handleAddComment: (text: string) => void;
 };
 
@@ -11,7 +11,7 @@ type CommentFormData = {
   commentText: string;
 };
 
-export const CommentCreator: FC<CommentCreatorPropsType> = ({
+export const CommentCreator: FC<CommentCreatorProps> = ({
   handleAddComment,
 }) => {
   const {

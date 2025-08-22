@@ -2,12 +2,19 @@ import type { FC } from "react";
 
 import { Card } from "../Card/Card";
 import { TitleEditor } from "../../utils/TitleEditor/TitleEditor";
-import type { ColumnProps } from "../../shared/api/types";
 import { addCard, updateColumnTitle } from "../../store/ducks/board/actions";
 import { useAppSelector } from "../../store/store";
 import { useAppDispatch } from "../../store/store";
+import type { ICard } from "../../shared/api/types";
 
 import styles from "./Column.module.css";
+
+export interface ColumnProps {
+  id: string;
+  title: string;
+  cards: ICard[];
+  onSelectCard: (card: ICard) => void;
+}
 
 export const Column: FC<ColumnProps> = ({ id, title, cards, onSelectCard }) => {
   const dispatch = useAppDispatch();

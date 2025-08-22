@@ -1,4 +1,4 @@
-export type EditorPropsType = {
+export type EditorType = {
   currentText: string;
   onUpdate: (editedText: string) => void;
 };
