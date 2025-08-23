@@ -46,22 +46,32 @@ export const SelectedCard: FC<SelectedCardProps> = ({
       title: card.title,
       description: card.description,
       comments: card.comments.map((comment) => ({ ...comment })),
-    }
+    },
+    mode: "onBlur",
   });
 
   const { control, handleSubmit, reset, setValue, getValues } = methods;
 
-  const { fields, remove } = useFieldArray({
+  const { fields, remove, update } = useFieldArray({
     control,
     name: "comments",
   });
 
   useEffect(() => {
     const values = getValues();
+    const commentsEqual =
+      values.comments.length === card.comments.length &&
+      values.comments.every((currentComment) => {
+        const oldComment = card.comments.find(
+          (comment) => comment.id === currentComment.id,
+        );
+        return oldComment && oldComment.text === currentComment.text;
+      });
+
     if (
       values.title !== card.title ||
       values.description !== card.description ||
-      values.comments.length !== card.comments.length
+      !commentsEqual
     ) {
       reset({
         title: card.title,
@@ -72,25 +82,61 @@ export const SelectedCard: FC<SelectedCardProps> = ({
   }, [card, reset, getValues]);
 
   const onSubmit = (data: SelectedCardFormValues) => {
-    dispatch(
-      updateCard({
-        ...card,
-        title: data.title.trim(),
-        description: data.description.trim(),
-      }),
-    );
+    const oldComments = card.comments;
+    const newComments = data.comments;
 
-    data.comments.forEach((updatedComment) => {
-      const oldComment = card.comments.find(
-        (comment) => comment.id === updatedComment.id,
+    if (
+      data.title.trim() !== card.title ||
+      data.description.trim() !== card.description
+    ) {
+      dispatch(
+        updateCard({
+          ...card,
+          title: data.title.trim(),
+          description: data.description.trim(),
+        }),
       );
-      if (oldComment && oldComment.text !== updatedComment.text) {
+    }
+
+    const deletedComments = oldComments.filter(
+      (oldComment) =>
+        !newComments.find((comment) => comment.id === oldComment.id),
+    );
+    deletedComments.forEach((comment) => {
+      dispatch(
+        deleteComment({
+          columnId: card.columnId,
+          cardId: card.id,
+          commentId: comment.id,
+        }),
+      );
+    });
+
+    const addedComments = newComments.filter(
+      (comment) =>
+        !oldComments.find((oldComment) => oldComment.id === comment.id),
+    );
+    addedComments.forEach((comment) => {
+      dispatch(
+        addComment({
+          columnId: card.columnId,
+          cardId: card.id,
+          newComment: comment,
+        }),
+      );
+    });
+
+    newComments.forEach((currentComment) => {
+      const oldComment = oldComments.find(
+        (comment) => comment.id === currentComment.id,
+      );
+      if (oldComment && oldComment.text !== currentComment.text) {
         dispatch(
           updateComment({
             columnId: card.columnId,
             cardId: card.id,
-            commentId: updatedComment.id,
-            newCommentText: updatedComment.text.trim(),
+            commentId: currentComment.id,
+            newCommentText: currentComment.text.trim(),
           }),
         );
       }
@@ -107,19 +153,11 @@ export const SelectedCard: FC<SelectedCardProps> = ({
     const newComment = {
       id: crypto.randomUUID(),
       text: commentText.trim(),
-      author: card.author || "Anonymous",
+      author: card.author || "Unknown author",
       createdAt: Date.now().toString(),
     };
 
     setValue("comments", [...getValues("comments"), newComment]);
-
-    dispatch(
-      addComment({
-        columnId: card.columnId,
-        cardId: card.id,
-        newComment,
-      }),
-    );
   };
 
   const handleUpdateComment = (commentId: string, newCommentText: string) => {
@@ -130,35 +168,20 @@ export const SelectedCard: FC<SelectedCardProps> = ({
       return;
     }
 
-    setValue(`comments.${index}.text`, newCommentText);
-
-    dispatch(
-      updateComment({
-        columnId: card.columnId,
-        cardId: card.id,
-        commentId,
-        newCommentText: newCommentText.trim(),
-      }),
-    );
+    update(index, {
+      ...getValues(`comments.${index}`),
+      text: newCommentText.trim(),
+    });
   };
 
   const handleDeleteComment = (commentId: string) => {
     const index = fields.findIndex((comment) => comment.id === commentId);
 
     if (index === -1) {
-      console.log("Comment not found");
       return;
     }
 
     remove(index);
-
-    dispatch(
-      deleteComment({
-        columnId: card.columnId,
-        cardId: card.id,
-        commentId,
-      }),
-    );
   };
 
   useEffect(() => {
