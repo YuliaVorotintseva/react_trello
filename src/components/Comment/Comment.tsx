@@ -2,6 +2,7 @@ import { useState, type FC } from "react";
 import type { ControllerRenderProps } from "react-hook-form";
 
 import type { SelectedCardFormValues } from "../Card/SelectedCard/SelectedCard";
+import { CommentEditor } from "./CommentEditor/CommentEditor";
 
 import styles from "./Comment.module.css";
 
@@ -25,40 +26,16 @@ export const Comment: FC<CommentProps> = ({
   onDelete,
 }) => {
   const [isEditing, setIsEditing] = useState(false);
-  const inputField = {
-    ...field,
-    value: field.value as string,
-  };
 
   return (
     <div className={styles.comment}>
       {isEditing ? (
-        <>
-          <textarea
-            {...inputField}
-            className={styles.comment__textarea}
-            onKeyDown={(event) => {
-              if (event.key === "Enter" && event.ctrlKey) {
-                event.preventDefault();
-                onUpdate(id, field.value.toString());
-                setIsEditing(false);
-              } else if (event.key === "Escape") {
-                setIsEditing(false);
-              }
-            }}
-            autoFocus
-          />
-          <button
-            type="button"
-            className={styles.comment__btn_save}
-            onClick={() => {
-              onUpdate(id, field.value.toString());
-              setIsEditing(false);
-            }}
-          >
-            Save
-          </button>
-        </>
+        <CommentEditor
+          id={id}
+          field={field}
+          onUpdate={onUpdate}
+          setIsEditing={setIsEditing}
+        />
       ) : (
         <>
           <hr />

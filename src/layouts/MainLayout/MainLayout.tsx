@@ -5,7 +5,5 @@ export type MainLayoutProps = {
 };
 
 export const MainLayout: FC<MainLayoutProps> = ({ children }) => (
-  <>
-    {children}
-  </>
+  <>{children}</>
 );

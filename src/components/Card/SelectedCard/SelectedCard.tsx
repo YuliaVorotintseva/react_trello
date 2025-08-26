@@ -41,14 +41,12 @@ export const SelectedCard: FC<SelectedCardProps> = ({
 }) => {
   const dispatch = useAppDispatch();
 
-  const defaultValues = {
-    title: card.title,
-    description: card.description,
-    comments: card.comments.map((comment) => ({ ...comment })),
-  };
-  
   const methods = useForm<SelectedCardFormValues>({
-    defaultValues: defaultValues,
+    values: {
+      title: card.title,
+      description: card.description,
+      comments: card.comments.map((comment) => ({ ...comment })),
+    },
     mode: "onBlur",
   });
 
