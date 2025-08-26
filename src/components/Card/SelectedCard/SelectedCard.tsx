@@ -41,12 +41,14 @@ export const SelectedCard: FC<SelectedCardProps> = ({
 }) => {
   const dispatch = useAppDispatch();
 
+  const defaultValues = {
+    title: card.title,
+    description: card.description,
+    comments: card.comments.map((comment) => ({ ...comment })),
+  };
+  
   const methods = useForm<SelectedCardFormValues>({
-    defaultValues: {
-      title: card.title,
-      description: card.description,
-      comments: card.comments.map((comment) => ({ ...comment })),
-    },
+    defaultValues: defaultValues,
     mode: "onBlur",
   });
 
@@ -58,28 +60,12 @@ export const SelectedCard: FC<SelectedCardProps> = ({
   });
 
   useEffect(() => {
-    const values = getValues();
-    const commentsEqual =
-      values.comments.length === card.comments.length &&
-      values.comments.every((currentComment) => {
-        const oldComment = card.comments.find(
-          (comment) => comment.id === currentComment.id,
-        );
-        return oldComment && oldComment.text === currentComment.text;
-      });
-
-    if (
-      values.title !== card.title ||
-      values.description !== card.description ||
-      !commentsEqual
-    ) {
-      reset({
-        title: card.title,
-        description: card.description,
-        comments: card.comments.map((comment) => ({ ...comment })),
-      });
-    }
-  }, [card, reset, getValues]);
+    reset({
+      title: card.title,
+      description: card.description,
+      comments: card.comments.map((comment) => ({ ...comment })),
+    });
+  }, [card, reset]);
 
   const onSubmit = (data: SelectedCardFormValues) => {
     const oldComments = card.comments;

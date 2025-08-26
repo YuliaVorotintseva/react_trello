@@ -4,7 +4,9 @@ import type { EditorType } from "../EditorType";
 
 import styles from "./TitleEditor.module.css";
 
-export const TitleEditor: FC<EditorType> = ({ field }) => {
+export type TitleEditorProps = EditorType;
+
+export const TitleEditor: FC<TitleEditorProps> = ({ field }) => {
   const [isEditing, setIsEditing] = useState(false);
 
   return isEditing ? (

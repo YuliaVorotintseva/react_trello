@@ -4,7 +4,9 @@ import type { EditorType } from "../EditorType";
 
 import styles from "./DescriptionEditor.module.css";
 
-export const DescriptionEditor: FC<EditorType> = ({ field }) => {
+export type DescriptionEditorProps = EditorType;
+
+export const DescriptionEditor: FC<DescriptionEditorProps> = ({ field }) => {
   const [isEditing, setIsEditing] = useState(false);
 
   return isEditing ? (
