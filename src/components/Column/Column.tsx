@@ -1,4 +1,5 @@
 import { useState, type FC } from "react";
+import { Controller, useForm } from "react-hook-form";
 
 import { Card } from "../Card/Card";
 import { addCard, updateColumnTitle } from "../../store/ducks/board/actions";
@@ -7,7 +8,6 @@ import { useAppDispatch } from "../../store/store";
 import type { ICard } from "../../shared/api/types";
 
 import styles from "./Column.module.css";
-import { Controller, useForm } from "react-hook-form";
 
 export type ColumnFormData = {
   column: string;
