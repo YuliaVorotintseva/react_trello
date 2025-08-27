@@ -15,7 +15,11 @@ export const SignInModal = () => {
     control,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm<UserSignInFormData>();
+  } = useForm<UserSignInFormData>({
+    defaultValues: {
+      name: ""
+    }
+  });
 
   const onSubmit = (data: UserSignInFormData) => {
     dispatch(

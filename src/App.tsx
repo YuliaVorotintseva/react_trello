@@ -6,15 +6,13 @@ import { Board } from "./components/Board/Board";
 import { persistor, store } from "./store/store";
 import { useAppSelector } from "./store/store";
 import { MainLayout } from "./layouts/MainLayout/MainLayout";
-import { Header } from "./components/Header/Header";
 
 const App = () => {
-  const isAuth = useAppSelector((state) => !state.user.currentUser);
+  const isAuth = useAppSelector((state) => state.user.currentUser);
 
   return (
     <>
-      <Header />
-      <MainLayout children={isAuth ? <SignInModal /> : <Board />} />
+      {isAuth ? <MainLayout children={<Board />} /> : <SignInModal />}
     </>
   );
 };
