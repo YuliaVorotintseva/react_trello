@@ -1,16 +1,3 @@
-.comment__textarea {
-  border-radius: 5px;
-  padding: 10px;
-  width: 27.5vw;
-  height: 100px;
-  font-size: var(--font-size-xl);
-}
-
-.comment__footer {
-  display: flex;
-  justify-content: space-between;
-}
-
 .comment__btn_edit,
 .comment__btn_save,
 .comment__btn_delete {
@@ -30,4 +17,9 @@
 
 .comment__btn_delete:hover {
   color: brown;
+}
+
+.comment__footer {
+  display: flex;
+  justify-content: space-between;
 }

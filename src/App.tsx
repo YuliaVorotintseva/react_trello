@@ -1,29 +1,28 @@
-import { useState } from "react";
+import { Provider } from "react-redux";
+import { PersistGate } from "redux-persist/lib/integration/react";
 
-import { getBoard, getUser, saveUser } from "./storage";
-import type { BoardProps, UserProps } from "./shared/api/types";
 import { SignInModal } from "./components/SignInModal/SignInModal";
 import { Board } from "./components/Board/Board";
-import { Header } from "./components/Header/Header";
+import { persistor, store } from "./store/store";
+import { useAppSelector } from "./store/store";
+import { MainLayout } from "./layouts/MainLayout/MainLayout";
 
 const App = () => {
-  const [user, setUser] = useState<UserProps | null>(null);
-  const [board, setBoard] = useState<BoardProps>(getBoard());
-  const [isAuth, setIsAuth] = useState(() => !getUser());
+  const isAuth = useAppSelector((state) => state.user.currentUser);
 
-  const handleSaveUser = (name: string) => {
-    const newUser = { id: Date.now().toString(), name };
-    setUser(newUser);
-    saveUser(newUser);
-    setIsAuth(false);
-  };
-
-  return (isAuth ? <SignInModal saveUser={handleSaveUser} /> : (
+  return (
     <>
-      <Header user={user} />
-      <Board board={board} user={user} onBoardChange={setBoard} />
+      {isAuth ? <MainLayout children={<Board />} /> : <SignInModal />}
     </>
-  ))
+  );
 };
 
-export default App;
+const AppWrapper = () => (
+  <Provider store={store}>
+    <PersistGate loading={null} persistor={persistor}>
+      <App />
+    </PersistGate>
+  </Provider>
+);
+
+export default AppWrapper;

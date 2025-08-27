@@ -1,56 +1,43 @@
-import { useState, type FC } from "react";
+import { useState } from "react";
+import { createPortal } from "react-dom";
 
-import { Column } from "../Column/Column";
+import { useAppSelector } from "../../store/store";
 import { SelectedCard } from "../Card/SelectedCard/SelectedCard";
-import { useBoardActions } from "../../utils/hooks/useBoardActions";
-import type { BoardProps, CardProps, UserProps } from "../../shared/api/types";
+import { Column, type ColumnProps } from "../Column/Column";
+import type { ICard } from "../../shared/api/types";
 
 import styles from "./Board.module.css";
 
-export type BoardPropsType = {
-  board: BoardProps;
-  user: UserProps | null;
-  onBoardChange: (board: BoardProps) => void;
-};
-
-export const Board: FC<BoardPropsType> = ({ board, user, onBoardChange }) => {
-  const [selectedCard, setSelectedCard] = useState<CardProps | null>(null);
-  const {
-    handleAddCard,
-    handleSelectCard,
-    handleUpdateCard,
-    handleDeleteCard,
-    handleChangeColumnTitle,
-  } = useBoardActions(board, user, onBoardChange, setSelectedCard);
+export const Board = () => {
+  const board = useAppSelector((state) => state.board);
+  const [selectedCard, setSelectedCard] = useState<ICard | null>(null);
 
   return (
     <div className={styles.board}>
       <div className={styles.board__columns}>
-        {board.columns.map((column) => (
+        {board.columns.map((column: ColumnProps) => (
           <Column
             key={column.id}
             id={column.id}
             title={column.title}
             cards={column.cards}
-            onChangeColumnTitle={handleChangeColumnTitle}
-            onAddCard={handleAddCard}
-            onSelectCard={handleSelectCard}
+            onSelectCard={setSelectedCard}
           />
         ))}
 
-        {selectedCard && (
-          <SelectedCard
-            card={selectedCard}
-            columnTitle={
-              board.columns.find(
-                (column) => column.id === selectedCard.columnId,
-              )?.title || ""
-            }
-            onUpdate={handleUpdateCard}
-            onClose={() => setSelectedCard(null)}
-            onDelete={handleDeleteCard}
-          />
-        )}
+        {selectedCard &&
+          createPortal(
+            <SelectedCard
+              card={selectedCard}
+              columnTitle={
+                board.columns.find(
+                  (column: ColumnProps) => column.id === selectedCard.columnId,
+                )?.title || ""
+              }
+              onClose={() => setSelectedCard(null)}
+            />,
+            document.body,
+          )}
       </div>
     </div>
   );

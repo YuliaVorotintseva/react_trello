@@ -1,35 +1,33 @@
-export interface UserProps {
+import type { ColumnProps } from "../../components/Column/Column";
+import type { CommentProps } from "../../components/Comment/Comment";
+
+export interface IUser {
   id: string;
   name: string;
 }
 
-export interface CommentProps {
+export interface IComment {
   id: string;
   text: string;
   author: string;
-  createdData: Date;
-  onUpdate: (updatedCommentId: string, updatedText: string) => void;
-  onDelete: (commentId: string) => void;
+  createdAt: string;
 }
 
-export interface CardProps {
+export interface ICard {
   id: string;
   columnId: string;
   title: string;
   description: string;
-  author: string;
-  comments: CommentProps[];
+  author: string | undefined;
+  comments: Array<CommentProps | IComment>;
 }
 
-export interface ColumnProps {
+export interface IColumn {
   id: string;
   title: string;
-  cards: CardProps[];
-  onSelectCard: (card: CardProps) => void;
-  onAddCard: (columnId: string) => void;
-  onChangeColumnTitle: (columnId: string, newColumnTitle: string) => void;
+  cards: ICard[];
 }
 
-export interface BoardProps {
-  columns: ColumnProps[];
+export interface IBoard {
+  columns: Array<ColumnProps | IColumn>;
 }

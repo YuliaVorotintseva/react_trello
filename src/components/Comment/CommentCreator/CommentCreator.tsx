@@ -1,36 +1,58 @@
-import { useState, type FC } from "react";
+import { type FC } from "react";
+import { Controller, useForm } from "react-hook-form";
 
 import styles from "./CommentCreator.module.css";
 
-export type CommentCreatorPropsType = {
-  onAddComment: (text: string) => void;
+export type CommentCreatorProps = {
+  handleAddComment: (text: string) => void;
 };
 
-export const CommentCreator: FC<CommentCreatorPropsType> = ({
-  onAddComment,
-}) => {
-  const [newComment, setNewComment] = useState("");
+type CommentFormData = {
+  commentText: string;
+};
 
-  const handleCreateNewComment = () => {
-    if (newComment.trim()) {
-      onAddComment(newComment.trim());
-      setNewComment("");
+export const CommentCreator: FC<CommentCreatorProps> = ({
+  handleAddComment,
+}) => {
+  const {
+    control,
+    handleSubmit,
+    reset,
+    formState: { isSubmitting },
+  } = useForm<CommentFormData>({ defaultValues: { commentText: "" } });
+
+  const handleCreateNewComment = (data: CommentFormData) => {
+    if (data.commentText.trim()) {
+      handleAddComment(data.commentText.trim());
+      reset();
     }
   };
 
   return (
     <div className={styles.creator}>
-      <textarea
-        className={styles.comment__creator_textarea}
-        value={newComment}
-        onChange={(event) => setNewComment(event.target.value)}
-        placeholder="Write your comment here"
+      <Controller
+        name="commentText"
+        control={control}
+        rules={{
+          required: "Comment is required",
+          validate: (value) =>
+            value.trim().length > 0 || "Comment cannot be empty",
+        }}
+        render={({ field }) => (
+          <textarea
+            {...field}
+            className={styles.comment__creator_textarea}
+            placeholder="Write your comment here"
+          />
+        )}
       />
       <button
         className={styles.creator__save_btn}
-        onClick={handleCreateNewComment}
+        type="button"
+        onClick={handleSubmit(handleCreateNewComment)}
+        disabled={isSubmitting}
       >
-        Save comment
+        {isSubmitting ? "Saving..." : "Save comment"}
       </button>
     </div>
   );

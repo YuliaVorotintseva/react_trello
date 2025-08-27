@@ -1,0 +1,184 @@
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+
+import type { IBoard, ICard, IComment, IUser } from "../../../shared/api/types";
+
+const initialState: IBoard = {
+  columns: [
+    { id: crypto.randomUUID(), title: "TODO", cards: [] },
+    { id: crypto.randomUUID(), title: "In Progress", cards: [] },
+    { id: crypto.randomUUID(), title: "Testing", cards: [] },
+    { id: crypto.randomUUID(), title: "Done", cards: [] },
+  ],
+};
+
+const boardSlice = createSlice({
+  name: "board",
+  initialState,
+  reducers: {
+    updateColumnTitle(
+      state,
+      action: PayloadAction<{ columnId: string; newTitle: string }>,
+    ) {
+      const { columnId, newTitle } = action.payload;
+      const currentColumn = state.columns.find(
+        (column) => column.id === columnId,
+      );
+
+      if (!currentColumn) {
+        return;
+      }
+
+      currentColumn.title = newTitle;
+    },
+    addCard(
+      state,
+      action: PayloadAction<{ columnId: string; user: IUser | null }>,
+    ) {
+      const { columnId, user } = action.payload;
+      const currentColumn = state.columns.find(
+        (column) => column.id === columnId,
+      );
+
+      const newCard: ICard = {
+        id: crypto.randomUUID(),
+        columnId,
+        title: "New card",
+        description: "",
+        author: user?.name,
+        comments: [],
+      };
+
+      if (!currentColumn) {
+        return;
+      }
+
+      currentColumn.cards.push(newCard);
+    },
+    updateCard(state, action: PayloadAction<ICard>) {
+      const updatedCard = action.payload;
+      const currentColumn = state.columns.find(
+        (column) => column.id === updatedCard.columnId,
+      );
+
+      if (!currentColumn) {
+        return;
+      }
+
+      const index = currentColumn.cards.findIndex(
+        (card) => card.id === updatedCard.id,
+      );
+      currentColumn.cards[index] = updatedCard;
+    },
+    deleteCard(
+      state,
+      action: PayloadAction<{ columnId: string; deletedCardId: string }>,
+    ) {
+      const { columnId, deletedCardId } = action.payload;
+      const currentColumn = state.columns.find(
+        (column) => column.id === columnId,
+      );
+
+      if (!currentColumn) {
+        return;
+      }
+
+      currentColumn.cards = currentColumn.cards.filter(
+        (card) => card.id !== deletedCardId,
+      );
+    },
+    addComment(
+      state,
+      action: PayloadAction<{
+        columnId: string;
+        cardId: string;
+        newComment: IComment;
+      }>,
+    ) {
+      const { columnId, cardId, newComment } = action.payload;
+      const currentColumn = state.columns.find(
+        (column) => column.id === columnId,
+      );
+
+      if (!currentColumn) {
+        return;
+      }
+
+      const currentCard = currentColumn.cards.find(
+        (card) => card.id === cardId,
+      );
+
+      if (currentCard) {
+        currentCard.comments.push(newComment);
+      }
+    },
+    updateComment(
+      state,
+      action: PayloadAction<{
+        columnId: string;
+        cardId: string;
+        commentId: string;
+        newCommentText: string;
+      }>,
+    ) {
+      const { columnId, cardId, commentId, newCommentText } = action.payload;
+      const currentColumn = state.columns.find(
+        (column) => column.id === columnId,
+      );
+
+      if (!currentColumn) {
+        return;
+      }
+
+      const currentCard = currentColumn.cards.find(
+        (card) => card.id === cardId,
+      );
+
+      const currentComment = currentCard?.comments.find(
+        (comment) => comment.id === commentId,
+      );
+
+      if (currentComment) {
+        currentComment.text = newCommentText;
+      }
+    },
+    deleteComment(
+      state,
+      action: PayloadAction<{
+        columnId: string;
+        cardId: string;
+        commentId: string;
+      }>,
+    ) {
+      const { columnId, cardId, commentId } = action.payload;
+      const currentColumn = state.columns.find(
+        (column) => column.id === columnId,
+      );
+
+      if (!currentColumn) {
+        return;
+      }
+
+      const currentCard = currentColumn.cards.find(
+        (card) => card.id === cardId,
+      );
+
+      if (currentCard) {
+        currentCard.comments = currentCard.comments.filter(
+          (comment) => comment.id !== commentId,
+        );
+      }
+    },
+  },
+});
+
+export const {
+  updateColumnTitle,
+  addCard,
+  updateCard,
+  deleteCard,
+  addComment,
+  updateComment,
+  deleteComment,
+} = boardSlice.actions;
+
+export default boardSlice.reducer;

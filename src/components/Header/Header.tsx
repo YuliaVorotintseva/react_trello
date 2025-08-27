@@ -1,15 +1,14 @@
-import type { FC } from "react";
-import type { UserProps } from "../../shared/api/types";
+import { useAppSelector } from "../../store/store";
 
 import styles from "./Header.module.css";
 
-export type HeaderPropsType = {
-  user: UserProps | null;
-};
+export const Header = () => {
+  const user = useAppSelector((state) => state.user.currentUser);
 
-export const Header: FC<HeaderPropsType> = ({ user }) => (
-  <div className={styles.header}>
-    <h1>Project management</h1>
-    <h2>{user?.name}</h2>
-  </div>
-);
+  return (
+    <div className={styles.header}>
+      <h1>Project management</h1>
+      {user?.name && <h2>{user.name}</h2>}
+    </div>
+  );
+};

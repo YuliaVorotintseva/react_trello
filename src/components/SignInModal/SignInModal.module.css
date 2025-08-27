@@ -25,6 +25,10 @@
   width: 30vw;
 }
 
+.form__error_msg {
+  color: brown;
+}
+
 .modal__form input {
   border-radius: 5px;
   padding: 10px;

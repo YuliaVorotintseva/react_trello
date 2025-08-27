@@ -1,36 +1,45 @@
 import { useState, type FC } from "react";
 
-import type { EditorPropsType } from "../EditorPropsType";
+import type { EditorType } from "../EditorType";
 
 import styles from "./DescriptionEditor.module.css";
 
-export const DescriptionEditor: FC<EditorPropsType> = ({
-  currentText,
-  onUpdate,
-}) => {
-  const [newDescription, setNewDescription] = useState(currentText);
-  const [isEditing, setIsEditing] = useState(true);
+export type DescriptionEditorProps = EditorType;
 
-  const handleOnChange = () => {
-    onUpdate(newDescription);
-    setIsEditing(false);
-  };
+export const DescriptionEditor: FC<DescriptionEditorProps> = ({ field }) => {
+  const [isEditing, setIsEditing] = useState(false);
 
   return isEditing ? (
-    <textarea
-      className={styles.description__editor_textarea}
-      value={newDescription}
-      onChange={(event) => setNewDescription(event.target.value)}
-      onBlur={handleOnChange}
-      onKeyDown={(event) => event.key === "Enter" && handleOnChange()}
-      placeholder="Write more details here"
-    />
+    <>
+      <textarea
+        {...field}
+        className={styles.description__editor_textarea}
+        placeholder="Write more details here"
+        onKeyDown={(event) => {
+          if (
+            (event.key === "Enter" && event.ctrlKey) ||
+            event.key === "Escape"
+          ) {
+            setIsEditing(false);
+          }
+        }}
+        onBlur={() => setIsEditing(false)}
+        autoFocus
+      />
+      <button
+        type="button"
+        className={styles.editor__save_btn}
+        onClick={() => setIsEditing(false)}
+      >
+        Save
+      </button>
+    </>
   ) : (
     <p
       className={styles.description__editor_p}
       onClick={() => setIsEditing(true)}
     >
-      {newDescription || "Some details"}
+      {field.value || "Some details"}
     </p>
   );
 };

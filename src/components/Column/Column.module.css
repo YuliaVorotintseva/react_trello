@@ -10,6 +10,7 @@
   padding: 10px;
   box-sizing: border-box;
   margin-top: 10px;
+  
   @media screen and (width <= 800px) {
     flex-direction: column;
     width: 90vw;
@@ -32,6 +33,12 @@
   justify-content: center;
   gap: 10px;
   width: 100%;
+}
+
+.column__editor_input {
+  border-radius: 5px;
+  padding: 10px;
+  font-size: var(--font-size-2xl);
 }
 
 .column__footer_btn {
