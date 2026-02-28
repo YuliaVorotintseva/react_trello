@@ -2,5 +2,8 @@
 
 ## React + TypeScript + Vite
 
-First task
-Here will be the description of the project
+To build and run the project, you need to run the command:
+
+```shell
+yarn dev
+```
